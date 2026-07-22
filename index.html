@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Fintech Ads Radar — Benchmark competitivo (México)</title>
+<title>Fintech Ads Radar — Competitive Benchmark (Mexico)</title>
 <style>
   :root{
     --bg:#0D0F16; --panel:#151925; --panel2:#1D2331; --line:#2A3242;
@@ -23,6 +23,20 @@
     color:var(--hi);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45;}
   .app{max-width:1240px;margin:0 auto;padding:26px 22px 64px;}
   .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
+
+  /* ---- password gate ---- */
+  #gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(900px 500px at 70% -10%, rgba(139,92,246,.18), transparent 60%), var(--bg);}
+  .gatebox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 26px;text-align:center;}
+  .gatebox .lock{font-size:34px;}
+  .gatebox h2{margin:12px 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em;}
+  .gatebox p{margin:0 0 18px;color:var(--mid);font-size:13px;}
+  .gatebox input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--hi);font-size:14px;font-family:inherit;outline:none;}
+  .gatebox input:focus{border-color:var(--accent);}
+  .gatebox button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:var(--accent);color:#12101a;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;}
+  .gatebox button:hover{filter:brightness(1.08);}
+  #gate-err{margin-top:12px;color:var(--down);font-size:12.5px;min-height:16px;}
+  .gatebox .note{margin-top:16px;font-size:11px;color:var(--dim);border-top:1px dashed var(--line);padding-top:12px;}
 
   header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);}
   .brand{display:flex;flex-direction:column;gap:7px;}
@@ -153,152 +167,165 @@
 
 </head>
 <body>
-<div class="app">
+
+<div id="gate">
+  <div class="gatebox">
+    <div class="lock">🔒</div>
+    <h2>Fintech Ads Radar</h2>
+    <p>PayJoy internal dashboard. Enter the password to continue.</p>
+    <input id="gate-pw" type="password" placeholder="Password" autocomplete="off">
+    <button id="gate-btn">Enter</button>
+    <div id="gate-err"></div>
+    <div class="note">Access restricted to PayJoy. Do not share the password outside the company.</div>
+  </div>
+</div>
+
+<div class="app" id="app" style="display:none">
   <header class="top">
     <div class="brand">
-      <div class="kicker">Fintech Ads Radar · México</div>
-      <h1>Benchmark competitivo de <span>fintechs de financiamiento</span></h1>
-      <p class="sub">Presencia en Instagram/Facebook, tráfico web, descargas de app y actividad publicitaria en Meta de los principales competidores de PayJoy en México — vista consolidada por temas y estadísticas, desglose por marca, timeline de campañas y tracking diario.</p>
+      <div class="kicker">Fintech Ads Radar · Mexico</div>
+      <h1>Competitive benchmark of <span>financing fintechs</span></h1>
+      <p class="sub">Instagram/Facebook presence, web traffic, app downloads and Meta advertising activity of PayJoy's main competitors in Mexico — a consolidated view by theme and stats, per-brand breakdown, campaign timeline and daily tracking.</p>
     </div>
     <div class="badges">
-      <span class="badge live">Tracking activo</span>
+      <span class="badge live">Live tracking</span>
       <span class="badge" id="b-date">Snapshot · —</span>
-      <span class="badge">Datos reales best-effort</span>
+      <span class="badge">Best-effort real data</span>
     </div>
   </header>
 
-  <section class="filters" aria-label="Filtros">
+  <section class="filters" aria-label="Filters">
     <div class="frow">
-      <span class="flabel">Marca</span>
+      <span class="flabel">Brand</span>
       <div id="fbrand" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
       <span style="flex:1"></span>
       <span class="count" id="count"></span>
     </div>
   </section>
 
-  <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+  <section class="kpis" id="kpis" aria-label="Indicators"></section>
 
   <div class="grid">
 
     <div class="card">
-      <h2>Seguidores en Instagram</h2>
-      <p class="desc">Tamaño de audiencia por marca (snapshot real de hoy).</p>
+      <h2>Followers on Instagram</h2>
+      <p class="desc">Audience size per brand (real snapshot today).</p>
       <div class="rank" id="c-followers"></div>
     </div>
 
     <div class="card">
-      <h2>Visitas web mensuales</h2>
-      <p class="desc">Tráfico estimado al sitio de cada marca (Similarweb/Semrush). Ver notas de dominio abajo.</p>
+      <h2>Monthly web visits</h2>
+      <p class="desc">Estimated traffic to each brand's site (Similarweb/Semrush). See domain notes below.</p>
       <div class="rank" id="c-visits"></div>
     </div>
 
     <div class="card">
-      <h2>Anuncios activos en Meta</h2>
-      <p class="desc">Vía Meta Ad Library (México). “s/d” = conteo no verificado programáticamente.</p>
+      <h2>Active ads on Meta</h2>
+      <p class="desc">Via Meta Ad Library (Mexico). “n/v” = count not verified programmatically.</p>
       <div class="rank" id="c-ads"></div>
     </div>
 
     <div class="card">
-      <h2>Facebook — seguidores</h2>
-      <p class="desc">Audiencia en la página de Facebook por marca.</p>
+      <h2>Facebook — followers</h2>
+      <p class="desc">Facebook page audience per brand.</p>
       <div class="rank" id="c-fb"></div>
     </div>
 
     <div class="card wide">
-      <h2>Visitas web vs. audiencia en Instagram</h2>
-      <p class="desc">Cada burbuja es una marca; eje X = seguidores IG, eje Y = visitas web/mes, tamaño = nº de posts.</p>
+      <h2>Web visits vs. Instagram audience</h2>
+      <p class="desc">Each bubble is a brand; X = IG followers, Y = web visits/mo, size = # of posts.</p>
       <div id="c-scatter"></div>
     </div>
 
     <div class="card">
-      <h2>Alcance combinado por red</h2>
-      <p class="desc">Distribución de audiencia entre Instagram y Facebook por marca.</p>
+      <h2>Combined reach by network</h2>
+      <p class="desc">Audience split between Instagram and Facebook per brand.</p>
       <div id="c-reach"></div>
     </div>
 
     <div class="card">
-      <h2>Prevalencia de pilares de contenido</h2>
-      <p class="desc">Cuántas de las marcas usan cada pilar (medible en perfiles públicos).</p>
+      <h2>Content pillar prevalence</h2>
+      <p class="desc">How many brands use each pillar (measurable on public profiles).</p>
       <div class="rank" id="c-pillars"></div>
     </div>
 
     <div class="card wide">
-      <h2>Timeline de campañas y movimientos por tema <span class="badge live" style="border-color:rgba(52,211,153,.35)">fechas reales</span></h2>
-      <p class="desc">Inicio y fin real de cada campaña, lanzamiento, ronda o hito (fuente: prensa del sector). Barra rayada = fecha aproximada · sin borde derecho = en curso.</p>
+      <h2>Campaign &amp; moves timeline by theme <span class="badge live" style="border-color:rgba(52,211,153,.35)">real dates</span></h2>
+      <p class="desc">Real start and end of each campaign, launch, funding round or milestone (source: industry press). Striped bar = approximate date · no right edge = ongoing.</p>
       <div id="c-gantt"></div>
       <div class="legend" id="l-gantt" style="margin-top:14px"></div>
     </div>
 
     <div class="card wide">
-      <h2>Fechas de campañas — detalle</h2>
-      <p class="desc">Inicio / fin por movimiento, ordenable. Clic en el encabezado.</p>
+      <h2>Campaign dates — detail</h2>
+      <p class="desc">Start / end per move, sortable. Click a header.</p>
       <div class="tablewrap"><table id="tbl-camp">
         <thead><tr>
-          <th data-k="brand">Marca</th><th data-k="name">Movimiento / campaña</th><th data-k="cat">Categoría</th>
-          <th data-k="s">Inicio</th><th data-k="e">Fin</th><th data-k="status">Estado</th>
+          <th data-k="brand">Brand</th><th data-k="name">Move / campaign</th><th data-k="cat">Category</th>
+          <th data-k="s">Start</th><th data-k="e">End</th><th data-k="status">Status</th>
         </tr></thead><tbody id="camp-body"></tbody>
       </table></div>
     </div>
 
     <div class="card wide">
-      <h2>Vuelo de anuncios (inicio/fin por ad) <span class="badge sample">◆ muestra — se llena con la captura diaria</span></h2>
-      <p class="desc">Estructura de fechas por anuncio individual. La Meta Ad Library muestra la fecha de inicio de cada ad; el agente diario la captura y estas barras se vuelven reales. Hoy se muestra una muestra ilustrativa.</p>
+      <h2>Ad flight (start/end per ad) <span class="badge sample">◆ sample — fills with daily capture</span></h2>
+      <p class="desc">Date structure per individual ad. The Meta Ad Library shows each ad's start date; the daily agent captures it and these bars become real. Today shows an illustrative sample.</p>
       <div id="c-flight"></div>
     </div>
 
     <div class="card wide">
-      <h2>Crecimiento de seguidores — tracking diario <span class="badge sample" id="daily-badge">◆ proyección de muestra</span></h2>
-      <p class="desc">Hoy es la línea base (punto sólido = dato real). La línea punteada es una proyección de muestra: se reemplaza por la curva real conforme se acumulan snapshots diarios.</p>
+      <h2>Follower growth — daily tracking <span class="badge sample" id="daily-badge">◆ sample projection</span></h2>
+      <p class="desc">Today is the baseline (solid dot = real data). The dashed line is a sample projection: it's replaced by the real curve as daily snapshots accumulate.</p>
       <div id="c-daily"></div>
       <div class="legend" id="l-daily"></div>
     </div>
 
     <div class="card wide">
-      <h2>Conclusiones automáticas</h2>
-      <p class="desc">Lectura de la selección actual.</p>
+      <h2>Automatic takeaways</h2>
+      <p class="desc">Reading of the current selection.</p>
       <div class="insights" id="c-ins"></div>
     </div>
 
     <div class="card wide">
-      <h2>Detalle por marca</h2>
-      <p class="desc">Clic en un encabezado para ordenar. “—” = dato no disponible en fuente pública.</p>
+      <h2>Per-brand detail</h2>
+      <p class="desc">Click a header to sort. “—” = data not available in a public source.</p>
       <div class="tablewrap"><table id="tbl">
         <thead><tr>
-          <th data-k="name">Marca</th>
-          <th data-k="followers">Seguidores IG</th><th data-k="fb">Facebook</th>
-          <th data-k="visits">Visitas web</th><th data-k="apps">Descargas app</th>
-          <th data-k="posts">Posts</th><th data-k="adsActive">Ads activos</th>
-          <th data-k="users">Escala MX</th>
+          <th data-k="name">Brand</th>
+          <th data-k="followers">IG followers</th><th data-k="fb">Facebook</th>
+          <th data-k="visits">Web visits</th><th data-k="apps">App downloads</th>
+          <th data-k="posts">Posts</th><th data-k="adsActive">Active ads</th>
+          <th data-k="users">MX scale</th>
         </tr></thead><tbody id="tbody"></tbody>
       </table></div>
     </div>
 
     <div class="card wide">
-      <h2>Ficha por marca</h2>
-      <p class="desc">Métricas, pilares y movimientos recientes de cada competidor.</p>
+      <h2>Per-brand card</h2>
+      <p class="desc">Metrics, pillars and recent moves for each competitor.</p>
       <div class="bgrid" id="c-cards"></div>
     </div>
 
   </div>
 
   <footer>
-    <b>Metodología, fuentes y límites honestos.</b>
+    <b>Methodology, sources and honest limits.</b>
     <div class="cols" style="margin-top:10px">
       <div>
-        <p><b>De dónde salen los datos.</b> Seguidores IG/FB y posts: perfiles públicos y agregadores (StarNgage, SpeakRJ, SocialBlade). Visitas web: <b>Similarweb / Semrush</b> (estimado). Descargas de app: <b>AppBrain / Sensor Tower</b>. Anuncios activos: <b>Meta Ad Library</b> filtrada a México. Campañas, rondas y movimientos: prensa del sector (Expansión, El Universal, PRNewswire, BusinessWire, LatamFintech, RoastBrief, Merca2.0). Benchmark de engagement: <b>Rival IQ · Servicios financieros</b>.</p>
+        <p><b>Where the data comes from.</b> IG/FB followers and posts: public profiles and aggregators (StarNgage, SpeakRJ, SocialBlade). Web visits: <b>Similarweb / Semrush</b> (estimated). App downloads: <b>AppBrain / Sensor Tower</b>. Active ads: <b>Meta Ad Library</b> filtered to Mexico. Campaigns, rounds and moves: industry press (Expansión, El Universal, PRNewswire, BusinessWire, LatamFintech, RoastBrief, Merca2.0). Engagement benchmark: <b>Rival IQ · Financial Services</b>.</p>
         <div class="keyrow">
           <span style="color:var(--up)">■ real</span>
-          <span style="color:var(--warn)">◆ muestra / proyección</span>
-          <span>— = no público</span>
-          <span>s/d = sin conteo verificado</span>
+          <span style="color:var(--warn)">◆ sample / projection</span>
+          <span>— = not public</span>
+          <span>n/v = count not verified</span>
         </div>
       </div>
       <div>
         <ul>
-          <li><b>Nota de dominios web:</b> nu.com.mx y uala.mx son dominios de marketing (el uso real es in-app), así que <b>subestiman</b> su escala. payjoy.com y kueski.com son dominios globales, no solo México, así que su tráfico está <b>inflado</b> frente a competidores MX-only. Cifras de Stori/Ualá/Aplazo/PayJoy derivadas de un total móvil de 3 meses ÷ 3.</li>
-          <li>La <b>Meta Ad Library</b> es JS-renderizada y no expone API pública de conteo para servicios financieros; los conteos requieren captura manual/diaria — hasta entonces, “s/d”.</li>
-          <li>El <b>engagement rate</b> de estas cuentas no lo publica ningún agregador accesible → no se reporta a nivel post, no inventado.</li>
-          <li>Kueski opera varias cuentas (@kueskipay 63K y @mikueski 19K); se usa la de mayor audiencia. PayJoy se incluye como <b>referencia propia</b>, no como competidor.</li>
+          <li><b>Web domain note:</b> nu.com.mx and uala.mx are marketing domains (real usage is in-app), so they <b>understate</b> scale. payjoy.com and kueski.com are global domains, not Mexico-only, so their traffic is <b>inflated</b> vs. MX-only competitors. Stori/Ualá/Aplazo/PayJoy figures derived from a 3-month rolling total ÷ 3.</li>
+          <li>The <b>Meta Ad Library</b> is JS-rendered and exposes no public count API for financial services; counts require manual/daily capture — until then, “n/v”.</li>
+          <li>The <b>engagement rate</b> of these accounts isn't published by any accessible aggregator → not reported at post level, not invented.</li>
+          <li>Kueski runs several accounts (@kueskipay 63K and @mikueski 19K); the largest audience is used. PayJoy is included as an <b>own reference</b>, not a competitor.</li>
         </ul>
       </div>
     </div>
@@ -307,14 +334,31 @@
 
 <script>
 /* ============================================================
-   DATOS — snapshot. El agente diario actualiza este bloque
-   (o vía update.py + today.json) y re-publica al mismo link.
-   Añadir una entrada a followersHist por marca cada día activa
-   el % de crecimiento real. null = no disponible públicamente.
+   PASSWORD GATE (client-side only — deters casual viewing, NOT
+   real security: the data lives in this file's source).
+   Change GATE_PW to rotate the password.
+============================================================ */
+const GATE_PW = "PayJoy2026";
+(function(){
+  const gate=document.getElementById("gate"),app=document.getElementById("app"),
+        inp=document.getElementById("gate-pw"),btn=document.getElementById("gate-btn"),err=document.getElementById("gate-err");
+  function unlock(){gate.style.display="none";app.style.display="";try{sessionStorage.setItem("far_ok","1");}catch(e){}}
+  function tryPw(){if(inp.value===GATE_PW){unlock();}else{err.textContent="Incorrect password.";inp.value="";inp.focus();}}
+  try{if(sessionStorage.getItem("far_ok")==="1"){unlock();}}catch(e){}
+  btn.addEventListener("click",tryPw);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")tryPw();});
+  inp.focus();
+})();
+
+/* ============================================================
+   DATA — snapshot. The daily agent updates this block
+   (or via update.py + today.json) and re-publishes to the same link.
+   Adding an entry to followersHist per brand activates real growth %.
+   null = not publicly available.
 ============================================================ */
 const SNAPSHOT_DATE = "2026-07-22";
-const NOW = 2026.55890;                 // 22 jul 2026 en años decimales
-const BENCH = { er:0.09, postsWeek:4.5, src:"Rival IQ · Servicios financieros" };
+const NOW = 2026.55890;                 // Jul 22 2026 in decimal years
+const BENCH = { er:0.09, postsWeek:4.5, src:"Rival IQ · Financial Services" };
 
 const COLORS_BRAND = {
   "Nubank":"#8B5CF6", "Ualá":"#F472B6", "Stori":"#2DD4A7",
@@ -324,94 +368,94 @@ const COLORS_BRAND = {
 const BRANDS = [
   { name:"Nubank", handle:"@nu.mx", self:false,
     followersHist:[{d:"2026-07-22",v:253000}], following:10, posts:968,
-    er:null, avgLikes:null, avgComments:null, fb:552000, visits:1750000, apps:"~3M/mes MX", users:"15M+ clientes",
+    er:null, avgLikes:null, avgComments:null, fb:552000, visits:1750000, apps:"~3M/mo MX", users:"15M+ customers",
     ads:{active:null,week:null,mix:null},
-    pillars:["Educación financiera","Tarjeta de crédito","Cuenta Nu (débito)","Cajitas / ahorro","Historias de clientes","Cultura de marca"],
-    recent:["Campaña “Toma la Decisión NU” con Belinda (nov 2025)","Autorización para operar como banco (jul 2026)","Supera 15M clientes (abr 2026)","Licencia bancaria CNBV (abr 2025)"],
-    note:"Neobanco líder. ~15M+ clientes en México (Q2 2026). Primera Sofipo en convertirse en banco. App ~3M descargas/mes MX (Sensor Tower). ER y conteo de ads de Meta no públicos." },
+    pillars:["Financial education","Credit card","Nu Account (debit)","Savings pockets","Customer stories","Brand culture"],
+    recent:["Campaign “Toma la Decisión NU” with Belinda (Nov 2025)","Authorized to operate as a bank (Jul 2026)","Surpasses 15M customers (Apr 2026)","Banking license CNBV (Apr 2025)"],
+    note:"Leading neobank. ~15M+ customers in Mexico (Q2 2026). First Sofipo to become a bank. App ~3M downloads/mo MX (Sensor Tower). ER and Meta ad counts not public." },
   { name:"Ualá", handle:"@uala_mex", self:false,
     followersHist:[{d:"2026-07-22",v:26000}], following:49, posts:583,
-    er:null, avgLikes:null, avgComments:null, fb:400000, visits:74000, apps:null, users:"~3M usuarios",
+    er:null, avgLikes:null, avgComments:null, fb:400000, visits:74000, apps:null, users:"~3M users",
     ads:{active:null,week:null,mix:null},
-    pillars:["Tarjeta de crédito sin historial","Cuenta con rendimiento (15%)","Inversiones / Acciones","Remesas sin costo","Portabilidad de nómina","Educación financiera"],
-    recent:["Lanza “Acciones” (EE.UU. desde $20 MXN) (mar 2026)","Campaña “Tu banco como debería ser hoy” (2026)","Tarjeta de crédito garantizada 99% aprobación (2024)","Portabilidad de nómina 15% (abr 2024)"],
-    note:"Neobanco con licencia bancaria propia (ABC Capital). ~3M usuarios en México, top 10 por número de cuentas. IG chico vs. FB (~400K); uala.mx es dominio de marketing (subestima tráfico real in-app)." },
+    pillars:["Credit card, no history","Yield account (15%)","Investments / Stocks","Fee-free remittances","Payroll portability","Financial education"],
+    recent:["Launches “Acciones” (US stocks from $20 MXN) (Mar 2026)","Campaign “Tu banco como debería ser hoy” (2026)","Secured credit card, 99% approval (2024)","Payroll portability 15% (Apr 2024)"],
+    note:"Neobank with its own banking license (ABC Capital). ~3M users in Mexico, top 10 by number of accounts. Small IG vs. FB (~400K); uala.mx is a marketing domain (understates real in-app traffic)." },
   { name:"Stori", handle:"@stori.card", self:false,
     followersHist:[{d:"2026-07-22",v:96000}], following:8, posts:1025,
-    er:null, avgLikes:null, avgComments:null, fb:166000, visits:131000, apps:"10M+ instalaciones", users:"~3.7M usuarios",
+    er:null, avgLikes:null, avgComments:null, fb:166000, visits:131000, apps:"10M+ installs", users:"~3.7M users",
     ads:{active:null,week:null,mix:null},
-    pillars:["Tarjeta de crédito para todos","Historial / score crediticio","Educación financiera","Inclusión financiera","Ahorro con rendimiento","Prevención de fraude"],
-    recent:["Ajustes a la tarjeta Stori Black (Q1 2026)","Rentabilidad sostenible + meta IPO 2027 (2025)","Ronda US$212M (ago 2024)","Adquiere SOFIPO MasCaja (jul 2024)"],
-    note:"Tarjeta de crédito para no bancarizados. ~3.7M usuarios. Unicornio bajo licencia SOFIPO. Límites desde $500. App 10M+ instalaciones (AppBrain)." },
+    pillars:["Credit card for everyone","Credit history / score","Financial education","Financial inclusion","Savings with yield","Fraud prevention"],
+    recent:["Stori Black card update (Q1 2026)","Sustainable profitability + IPO target 2027 (2025)","US$212M round (Aug 2024)","Acquires SOFIPO MasCaja (Jul 2024)"],
+    note:"Credit card for the underbanked. ~3.7M users. Unicorn under a SOFIPO license. Limits from $500. App 10M+ installs (AppBrain)." },
   { name:"Kueski", handle:"@kueskipay", self:false,
     followersHist:[{d:"2026-07-22",v:63000}], following:141, posts:916,
-    er:null, avgLikes:null, avgComments:null, fb:334000, visits:4900000, apps:"~430K últ. 30d", users:"40M préstamos",
+    er:null, avgLikes:null, avgComments:null, fb:334000, visits:4900000, apps:"~430K last 30d", users:"40M loans",
     ads:{active:null,week:null,mix:null},
-    pillars:["Kueski Pay / BNPL","Préstamos en línea (Kueski Cash)","Compras a meses / quincenas","Promociones con comercios","Educación financiera","Campañas de marca"],
-    recent:["Campaña “La vida no espera” con Vanessa Huppenkothen (may 2026)","Supera 40M préstamos otorgados (may 2026)","Pago en tiendas físicas (abr 2025)","Amazon México × Kueski Pay (feb 2024)"],
-    note:"BNPL + préstamos en línea, líder en LatAm. +40M préstamos, +11,000 tiendas con Kueski Pay. IG: @kueskipay (63K) + @mikueski (19K). kueski.com es dominio global (tráfico inflado, MX es su país #1)." },
+    pillars:["Kueski Pay / BNPL","Online loans (Kueski Cash)","Installment / bi-weekly purchases","Merchant promotions","Financial education","Brand campaigns"],
+    recent:["Campaign “La vida no espera” with Vanessa Huppenkothen (May 2026)","Surpasses 40M loans issued (May 2026)","In-store payments (Apr 2025)","Amazon Mexico × Kueski Pay (Feb 2024)"],
+    note:"BNPL + online loans, LatAm leader. +40M loans, +11,000 stores with Kueski Pay. IG: @kueskipay (63K) + @mikueski (19K). kueski.com is a global domain (inflated traffic, MX is its #1 country)." },
   { name:"Aplazo", handle:"@aplazomexico", self:false,
     followersHist:[{d:"2026-07-22",v:56000}], following:161, posts:394,
-    er:null, avgLikes:null, avgComments:null, fb:123000, visits:209000, apps:"3.3M totales", users:"+15,000 comercios",
+    er:null, avgLikes:null, avgComments:null, fb:123000, visits:209000, apps:"3.3M total", users:"+15,000 merchants",
     ads:{active:null,week:null,mix:null},
-    pillars:["Pagos a quincenas / BNPL","Comercios aliados","Tarjeta virtual Aplazo","Moda / retail","Promociones (Buen Fin)","Educación / seguridad"],
-    recent:["Amplía línea con BBVA Spark a US$50M (2026)","Alianza con EBANX (jun 2025)","Integración con Cashi de Walmart (2025)","Ronda US$70M liderada por QED (may 2024)"],
-    note:"BNPL / pagos a plazos con tarjeta virtual de uso único. +15,000 comercios aliados. Series B US$70M (2024). App 3.3M descargas totales (AppBrain)." },
+    pillars:["Pay in installments / BNPL","Partner merchants","Aplazo virtual card","Fashion / retail","Promotions (Buen Fin)","Education / security"],
+    recent:["Expands line with BBVA Spark to US$50M (2026)","EBANX partnership (Jun 2025)","Cashi (Walmart) integration (2025)","US$70M round led by QED (May 2024)"],
+    note:"BNPL / installment payments with single-use virtual card. +15,000 partner merchants. Series B US$70M (2024). App 3.3M total downloads (AppBrain)." },
   { name:"PayJoy", handle:"@payjoy_mx", self:true,
     followersHist:[{d:"2026-07-22",v:15000}], following:13, posts:876,
-    er:null, avgLikes:null, avgComments:null, fb:156000, visits:867000, apps:"~720K totales", users:"~8M MX",
+    er:null, avgLikes:null, avgComments:null, fb:156000, visits:867000, apps:"~720K total", users:"~8M MX",
     ads:{active:null,week:null,mix:null},
-    pillars:["Financiamiento de celulares","Tarjeta PayJoy","Crédito sin buró","Pagos flexibles","Financiamiento para el hogar","Inclusión financiera"],
-    recent:["Partners Summit MX 2026: nueva categoría motos (may 2026)","Alcanza 20M clientes globales (may 2026)","Facilidad de deuda US$140M — Neuberger Berman (dic 2025)","10 años y 15M clientes (may 2025)","Lanza Tarjeta PayJoy con Pomelo (may 2024)"],
-    note:"Referencia propia (no competidor). Financia smartphones con el celular como garantía + Tarjeta PayJoy. ~8M clientes en México (~70% de la operación global), >95% de aprobación. payjoy.com es dominio global (tráfico inflado vs. MX-only)." }
+    pillars:["Phone financing","PayJoy Card","Credit with no bureau","Flexible payments","Home financing","Financial inclusion"],
+    recent:["Partners Summit MX 2026: new motorcycle category (May 2026)","Reaches 20M global customers (May 2026)","US$140M debt facility — Neuberger Berman (Dec 2025)","10 years & 15M customers (May 2025)","PayJoy Card launch with Pomelo (May 2024)"],
+    note:"Own reference (not a competitor). Finances smartphones with the phone as collateral + PayJoy Card. ~8M customers in Mexico (~70% of global operation), >95% approval. payjoy.com is a global domain (inflated traffic vs. MX-only)." }
 ];
 
-/* Campañas y movimientos por marca — fechas REALES (prensa). end:null = en curso. approx=fecha estimada */
+/* Campaigns and moves per brand — REAL dates (press). end:null = ongoing. approx=estimated date */
 const CAMPAIGNS = [
-  { brand:"Kueski",  name:"Amazon México × Kueski Pay",            cat:"Alianza",        s:"2024-02-01", e:null, approxS:true },
-  { brand:"Ualá",    name:"Portabilidad de nómina (15%)",          cat:"Producto",       s:"2024-04-01", e:null, approxS:true },
-  { brand:"Aplazo",  name:"Ronda US$70M (Series B, QED)",          cat:"Financiamiento", s:"2024-05-01", e:"2024-05-31" },
-  { brand:"PayJoy",  name:"Lanza Tarjeta PayJoy (con Pomelo)",     cat:"Producto",       s:"2024-05-01", e:null },
-  { brand:"Ualá",    name:"Campaña “Un banco pero fácil”",         cat:"Campaña",        s:"2024-06-01", e:"2024-12-01", approxE:true },
-  { brand:"Stori",   name:"Adquiere SOFIPO MasCaja",               cat:"Regulatorio",    s:"2024-07-01", e:"2024-07-31", approxS:true },
-  { brand:"Stori",   name:"Ronda US$212M (unicornio)",             cat:"Financiamiento", s:"2024-08-01", e:"2024-08-31" },
-  { brand:"Ualá",    name:"Tarjeta de crédito garantizada",        cat:"Producto",       s:"2024-09-01", e:null, approxS:true },
-  { brand:"Stori",   name:"Lanzamiento Stori Black",               cat:"Producto",       s:"2024-10-01", e:null, approxS:true },
-  { brand:"Kueski",  name:"Hito: 20M préstamos otorgados",         cat:"Hito",           s:"2024-10-01", e:"2024-10-31" },
-  { brand:"Nubank",  name:"Hito: 10M clientes en México",          cat:"Hito",           s:"2025-01-01", e:"2025-01-31" },
-  { brand:"Kueski",  name:"Pago en tiendas físicas (in-store)",    cat:"Producto",       s:"2025-04-01", e:null, approxS:true },
-  { brand:"Nubank",  name:"Licencia bancaria (CNBV)",              cat:"Regulatorio",    s:"2025-04-01", e:"2025-04-30" },
-  { brand:"Aplazo",  name:"Integración con Cashi (Walmart)",       cat:"Alianza",        s:"2025-05-01", e:null, approxS:true },
-  { brand:"PayJoy",  name:"10 años y 15M clientes globales",       cat:"Hito",           s:"2025-05-01", e:"2025-05-31" },
-  { brand:"Aplazo",  name:"Alianza con EBANX (BNPL e-commerce)",   cat:"Alianza",        s:"2025-06-01", e:null },
-  { brand:"Nubank",  name:"Campaña “Toma la Decisión NU” (Belinda)",cat:"Campaña",       s:"2025-11-01", e:null },
-  { brand:"Aplazo",  name:"Buen Fin: top-5 métodos de pago",       cat:"Campaña",        s:"2025-11-01", e:"2025-11-20" },
-  { brand:"PayJoy",  name:"Facilidad de deuda US$140M (Neuberger)", cat:"Financiamiento", s:"2025-12-01", e:"2025-12-31" },
-  { brand:"Stori",   name:"Ajustes a tarjeta Stori Black",         cat:"Producto",       s:"2026-01-01", e:null, approxS:true },
-  { brand:"Ualá",    name:"Campaña “Tu banco como debería ser hoy”",cat:"Campaña",       s:"2026-01-01", e:null, approxS:true },
-  { brand:"Aplazo",  name:"Amplía línea BBVA Spark a US$50M",       cat:"Financiamiento", s:"2026-02-01", e:"2026-02-28", approxS:true },
-  { brand:"Ualá",    name:"Lanza “Acciones” (EE.UU. desde $20)",   cat:"Producto",       s:"2026-03-01", e:null },
-  { brand:"Nubank",  name:"Supera 15M clientes",                   cat:"Hito",           s:"2026-04-01", e:"2026-04-30" },
-  { brand:"Kueski",  name:"Campaña “La vida no espera” (V. Huppenkothen)",cat:"Campaña",  s:"2026-05-01", e:null },
-  { brand:"Kueski",  name:"Hito: 40M préstamos otorgados",         cat:"Hito",           s:"2026-05-01", e:"2026-05-31" },
-  { brand:"PayJoy",  name:"Partners Summit MX: nueva categoría motos", cat:"Producto",   s:"2026-05-01", e:null },
-  { brand:"PayJoy",  name:"Alcanza 20M clientes globales",         cat:"Hito",           s:"2026-05-01", e:"2026-05-31" },
-  { brand:"Nubank",  name:"Autorización para operar como banco",   cat:"Regulatorio",    s:"2026-07-01", e:"2026-07-31" }
+  { brand:"Kueski",  name:"Amazon Mexico × Kueski Pay",             cat:"Partnership",  s:"2024-02-01", e:null, approxS:true },
+  { brand:"Ualá",    name:"Payroll portability (15%)",             cat:"Product",      s:"2024-04-01", e:null, approxS:true },
+  { brand:"Aplazo",  name:"US$70M round (Series B, QED)",          cat:"Funding",      s:"2024-05-01", e:"2024-05-31" },
+  { brand:"PayJoy",  name:"PayJoy Card launch (with Pomelo)",      cat:"Product",      s:"2024-05-01", e:null },
+  { brand:"Ualá",    name:"Campaign “Un banco pero fácil”",        cat:"Campaign",     s:"2024-06-01", e:"2024-12-01", approxE:true },
+  { brand:"Stori",   name:"Acquires SOFIPO MasCaja",              cat:"Regulatory",   s:"2024-07-01", e:"2024-07-31", approxS:true },
+  { brand:"Stori",   name:"US$212M round (unicorn)",              cat:"Funding",      s:"2024-08-01", e:"2024-08-31" },
+  { brand:"Ualá",    name:"Secured credit card",                  cat:"Product",      s:"2024-09-01", e:null, approxS:true },
+  { brand:"Stori",   name:"Stori Black launch",                   cat:"Product",      s:"2024-10-01", e:null, approxS:true },
+  { brand:"Kueski",  name:"Milestone: 20M loans issued",          cat:"Milestone",    s:"2024-10-01", e:"2024-10-31" },
+  { brand:"Nubank",  name:"Milestone: 10M customers in Mexico",   cat:"Milestone",    s:"2025-01-01", e:"2025-01-31" },
+  { brand:"Kueski",  name:"In-store payments",                    cat:"Product",      s:"2025-04-01", e:null, approxS:true },
+  { brand:"Nubank",  name:"Banking license (CNBV)",               cat:"Regulatory",   s:"2025-04-01", e:"2025-04-30" },
+  { brand:"Aplazo",  name:"Cashi (Walmart) integration",          cat:"Partnership",  s:"2025-05-01", e:null, approxS:true },
+  { brand:"PayJoy",  name:"10 years & 15M global customers",      cat:"Milestone",    s:"2025-05-01", e:"2025-05-31" },
+  { brand:"Aplazo",  name:"EBANX partnership (BNPL e-commerce)",  cat:"Partnership",  s:"2025-06-01", e:null },
+  { brand:"Nubank",  name:"Campaign “Toma la Decisión NU” (Belinda)",cat:"Campaign",  s:"2025-11-01", e:null },
+  { brand:"Aplazo",  name:"Buen Fin: top-5 payment methods",      cat:"Campaign",     s:"2025-11-01", e:"2025-11-20" },
+  { brand:"PayJoy",  name:"US$140M debt facility (Neuberger)",    cat:"Funding",      s:"2025-12-01", e:"2025-12-31" },
+  { brand:"Stori",   name:"Stori Black card update",              cat:"Product",      s:"2026-01-01", e:null, approxS:true },
+  { brand:"Ualá",    name:"Campaign “Tu banco como debería ser hoy”",cat:"Campaign",  s:"2026-01-01", e:null, approxS:true },
+  { brand:"Aplazo",  name:"Expands BBVA Spark line to US$50M",    cat:"Funding",      s:"2026-02-01", e:"2026-02-28", approxS:true },
+  { brand:"Ualá",    name:"Launches “Acciones” (US stocks from $20)",cat:"Product",   s:"2026-03-01", e:null },
+  { brand:"Nubank",  name:"Surpasses 15M customers",              cat:"Milestone",    s:"2026-04-01", e:"2026-04-30" },
+  { brand:"Kueski",  name:"Campaign “La vida no espera” (V. Huppenkothen)",cat:"Campaign",s:"2026-05-01", e:null },
+  { brand:"Kueski",  name:"Milestone: 40M loans issued",          cat:"Milestone",    s:"2026-05-01", e:"2026-05-31" },
+  { brand:"PayJoy",  name:"Partners Summit MX: new motorcycle category", cat:"Product", s:"2026-05-01", e:null },
+  { brand:"PayJoy",  name:"Reaches 20M global customers",         cat:"Milestone",    s:"2026-05-01", e:"2026-05-31" },
+  { brand:"Nubank",  name:"Authorized to operate as a bank",      cat:"Regulatory",   s:"2026-07-01", e:"2026-07-31" }
 ];
-const CAT_COLOR={Campaña:"var(--camp)",Producto:"var(--prod)",Alianza:"var(--alia)",Regulatorio:"var(--regu)",Financiamiento:"var(--fin)",Hito:"var(--hito)"};
+const CAT_COLOR={Campaign:"var(--camp)",Product:"var(--prod)",Partnership:"var(--alia)",Regulatory:"var(--regu)",Funding:"var(--fin)",Milestone:"var(--hito)"};
 
-/* Vuelo de anuncios — MUESTRA ilustrativa (se reemplaza con captura diaria de Ad Library) */
+/* Ad flight — illustrative SAMPLE (replaced by daily Ad Library capture) */
 const FLIGHT_SAMPLE = [
-  { brand:"Nubank",  label:"Adquisición — Cuenta Nu",       s:"2026-05-04", e:null },
-  { brand:"Nubank",  label:"Tarjeta de crédito — sin anualidad", s:"2026-06-20", e:null },
-  { brand:"Kueski",  label:"BNPL — “La vida no espera”",    s:"2026-05-10", e:null },
-  { brand:"Kueski",  label:"Kueski Pay — comercios aliados", s:"2026-04-22", e:"2026-06-12" },
-  { brand:"Aplazo",  label:"BNPL — compra a quincenas",     s:"2026-05-28", e:null },
-  { brand:"Aplazo",  label:"Tarjeta virtual — retail",      s:"2026-06-30", e:null },
-  { brand:"Stori",   label:"Tarjeta para todos — sin buró", s:"2026-06-05", e:null },
-  { brand:"Ualá",    label:"Cuenta con rendimiento 15%",    s:"2026-05-25", e:null },
-  { brand:"PayJoy",  label:"Financia tu celular — sin buró", s:"2026-05-18", e:null },
-  { brand:"PayJoy",  label:"Tarjeta PayJoy — primer crédito", s:"2026-06-25", e:null }
+  { brand:"Nubank",  label:"Acquisition — Nu Account",       s:"2026-05-04", e:null },
+  { brand:"Nubank",  label:"Credit card — no annual fee",    s:"2026-06-20", e:null },
+  { brand:"Kueski",  label:"BNPL — “La vida no espera”",     s:"2026-05-10", e:null },
+  { brand:"Kueski",  label:"Kueski Pay — partner merchants", s:"2026-04-22", e:"2026-06-12" },
+  { brand:"Aplazo",  label:"BNPL — pay in installments",     s:"2026-05-28", e:null },
+  { brand:"Aplazo",  label:"Virtual card — retail",          s:"2026-06-30", e:null },
+  { brand:"Stori",   label:"Card for everyone — no bureau",  s:"2026-06-05", e:null },
+  { brand:"Ualá",    label:"Account with 15% yield",         s:"2026-05-25", e:null },
+  { brand:"PayJoy",  label:"Finance your phone — no bureau", s:"2026-05-18", e:null },
+  { brand:"PayJoy",  label:"PayJoy Card — first credit",     s:"2026-06-25", e:null }
 ];
 
 /* ---------- helpers ---------- */
@@ -420,7 +464,7 @@ const fmtN=n=>n==null?null:n.toLocaleString("en-US");
 const curF=b=>b.followersHist[b.followersHist.length-1].v;
 const brandColor=b=>COLORS_BRAND[b.name]||"var(--accent)";
 function parseD(s){const p=s.split("-");return +p[0]+((+p[1]-1)*30+((+p[2]||1)-1))/365;}
-function fmtDate(s){if(!s)return "en curso";const[y,m,d]=s.split("-");const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return `${d?+d+" ":""}${M[+m-1]} ${y.slice(2)}`;}
+function fmtDate(s){if(!s)return "ongoing";const[y,m,d]=s.split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return `${d?+d+" ":""}${M[+m-1]} ${y.slice(2)}`;}
 function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;const m=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10;return m*p;}
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 
@@ -432,8 +476,8 @@ function svgScatter(pts,opt){opt=opt||{};const w=opt.w||760,h=opt.h||360,pad={l:
   for(let s=0;s<=4;s++){const xx=pad.l+iw*s/4;g+=`<text class="axis" x="${xx}" y="${h-26}" text-anchor="middle">${fmtK(Math.round(xmax*s/4))}</text>`;}
   pts.forEach(p=>{g+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.color}" fill-opacity=".55" stroke="${p.color}" stroke-width="1"><title>${p.label}</title></circle>`;
     g+=`<text x="${X(p.x).toFixed(1)}" y="${(Y(p.y)-p.r-4).toFixed(1)}" text-anchor="middle" class="axis" style="fill:var(--mid);font-size:10px">${p.short}</text>`;});
-  g+=`<text class="axistitle" x="${pad.l+iw/2}" y="${h-6}" text-anchor="middle">Seguidores en Instagram →</text>`;
-  g+=`<text class="axistitle" x="16" y="${pad.t+ih/2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t+ih/2})">Visitas web / mes ↑</text>`;
+  g+=`<text class="axistitle" x="${pad.l+iw/2}" y="${h-6}" text-anchor="middle">Instagram followers →</text>`;
+  g+=`<text class="axistitle" x="16" y="${pad.t+ih/2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t+ih/2})">Web visits / mo ↑</text>`;
   return `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img">${g}</svg>`;
 }
 function svgLines(series,labels,opt){opt=opt||{};const w=opt.w||760,h=opt.h||300,pad={l:52,r:16,t:14,b:30};
@@ -455,7 +499,7 @@ function filtered(){return BRANDS.filter(b=>(state.brands.size===0||state.brands
 
 (function buildFilters(){
   const fb=document.getElementById("fbrand");
-  fb.innerHTML='<button class="chip active" data-b="__all">Todas</button>'+BRANDS.map(b=>`<button class="chip" data-b="${b.name}">${b.name}${b.self?' ★':''}</button>`).join("");
+  fb.innerHTML='<button class="chip active" data-b="__all">All</button>'+BRANDS.map(b=>`<button class="chip" data-b="${b.name}">${b.name}${b.self?' ★':''}</button>`).join("");
   fb.addEventListener("click",e=>{const btn=e.target.closest("button");if(!btn)return;const b=btn.dataset.b;
     if(b==="__all")state.brands.clear();else{state.brands.has(b)?state.brands.delete(b):state.brands.add(b);}
     [...fb.children].forEach(c=>c.classList.toggle("active",c.dataset.b==="__all"?state.brands.size===0:state.brands.has(c.dataset.b)));render();});
@@ -473,12 +517,12 @@ function renderKPIs(f){
   const adB=f.filter(b=>b.ads&&b.ads.active);const ads=adB.reduce((a,b)=>a+b.ads.active,0);
   const topF=[...f].sort((a,b)=>(curF(b)||0)-(curF(a)||0))[0];
   const k=[
-    {l:"Marcas en vista",v:f.length,f:`${f.filter(b=>!b.self).length} competidores · ${f.filter(b=>b.self).length} propia`},
-    {l:"Alcance IG",v:fmtK(reachIG),f:"seguidores combinados"},
-    {l:"Alcance Facebook",v:fmtK(reachFB),f:"seguidores combinados"},
-    {l:"Visitas web / mes",v:visits?fmtK(visits):"—",f:"tráfico combinado (Similarweb)"},
-    {l:"Ads activos",v:ads||"—",f:ads?`en ${adB.length} de ${f.length} marcas`:"conteo en captura diaria"},
-    {l:"Mayor audiencia IG",v:topF&&curF(topF)?topF.name:"—",f:topF&&curF(topF)?`<b>${fmtK(curF(topF))}</b> seguidores`:"sin dato"}
+    {l:"Brands in view",v:f.length,f:`${f.filter(b=>!b.self).length} competitors · ${f.filter(b=>b.self).length} own`},
+    {l:"IG reach",v:fmtK(reachIG),f:"combined followers"},
+    {l:"Facebook reach",v:fmtK(reachFB),f:"combined followers"},
+    {l:"Web visits / mo",v:visits?fmtK(visits):"—",f:"combined traffic (Similarweb)"},
+    {l:"Active ads",v:ads||"—",f:ads?`in ${adB.length} of ${f.length} brands`:"count via daily capture"},
+    {l:"Top IG audience",v:topF&&curF(topF)?topF.name:"—",f:topF&&curF(topF)?`<b>${fmtK(curF(topF))}</b> followers`:"no data"}
   ];
   document.getElementById("kpis").innerHTML=k.map(c=>`<div class="kpi"><div class="kl">${c.l}</div><div class="kv">${c.v}</div><div class="kf">${c.f}</div></div>`).join("");
 }
@@ -487,7 +531,7 @@ function renderKPIs(f){
 function rankRows(el,items,fmt){
   const mx=Math.max(...items.map(i=>i.v||0),1);
   el.innerHTML=items.map((it,i)=>`<div><div class="rrow"><span class="rnk">${i+1}</span>
-    <div style="min-width:0"><div class="rname">${it.name}${it.self?'<span class="selfmark">TÚ</span>':''}</div><div class="rmeta">${it.meta||""}</div></div>
+    <div style="min-width:0"><div class="rname">${it.name}${it.self?'<span class="selfmark">YOU</span>':''}</div><div class="rmeta">${it.meta||""}</div></div>
     <span class="rval">${it.v==null?'<span style="color:var(--dim)">'+(it.na||'—')+'</span>':fmt(it.v)}</span></div>
     <div class="rbar"><i style="width:${it.v==null?0:(it.v/mx*100)}%;background:${it.c||'var(--accent)'}"></i></div></div>`).join("");
 }
@@ -495,50 +539,50 @@ function renderFollowers(f){rankRows(document.getElementById("c-followers"),
   [...f].sort((a,b)=>(curF(b)||-1)-(curF(a)||-1)).map(b=>({name:b.name,meta:b.handle,v:curF(b),c:brandColor(b),self:b.self})),
   v=>fmtK(v));}
 function renderVisits(f){rankRows(document.getElementById("c-visits"),
-  [...f].sort((a,b)=>(b.visits||-1)-(a.visits||-1)).map(b=>({name:b.name,meta:b.visits?"visitas/mes":"sin dato Similarweb",v:b.visits,c:brandColor(b),self:b.self})),
+  [...f].sort((a,b)=>(b.visits||-1)-(a.visits||-1)).map(b=>({name:b.name,meta:b.visits?"visits/mo":"no Similarweb data",v:b.visits,c:brandColor(b),self:b.self})),
   v=>fmtK(v));}
 function renderFB(f){rankRows(document.getElementById("c-fb"),
   [...f].sort((a,b)=>(b.fb||-1)-(a.fb||-1)).map(b=>({name:b.name,meta:b.handle,v:b.fb,c:brandColor(b),self:b.self})),
   v=>fmtK(v));}
 function renderAds(f){rankRows(document.getElementById("c-ads"),
   [...f].sort((a,b)=>((b.ads&&b.ads.active)??-1)-((a.ads&&a.ads.active)??-1)).map(b=>({
-    name:b.name,meta:b.ads&&b.ads.active?`~${b.ads.week} creativos/sem`:"conteo en captura diaria",
-    v:(b.ads&&b.ads.active!=null)?b.ads.active:null, na:"s/d",c:brandColor(b),self:b.self})),
+    name:b.name,meta:b.ads&&b.ads.active?`~${b.ads.week} creatives/wk`:"count via daily capture",
+    v:(b.ads&&b.ads.active!=null)?b.ads.active:null, na:"n/v",c:brandColor(b),self:b.self})),
   v=>v);}
 
 function renderScatter(f){const pts=f.filter(b=>curF(b)!=null&&b.visits!=null).map(b=>({
     x:curF(b),y:b.visits,r:7+Math.sqrt((b.posts||100)/60),color:brandColor(b),
-    short:b.name,label:`${b.name}: ${fmtK(curF(b))} IG · ${fmtK(b.visits)} visitas/mes · ${b.posts||"—"} posts`}));
-  if(pts.length<1){document.getElementById("c-scatter").innerHTML='<p class="desc">Aún sin datos de visitas web para la selección — se llena con el snapshot de Similarweb.</p>';return;}
+    short:b.name,label:`${b.name}: ${fmtK(curF(b))} IG · ${fmtK(b.visits)} visits/mo · ${b.posts||"—"} posts`}));
+  if(pts.length<1){document.getElementById("c-scatter").innerHTML='<p class="desc">No web-visit data for the selection yet — fills with the Similarweb snapshot.</p>';return;}
   document.getElementById("c-scatter").innerHTML=svgScatter(pts)+
-    `<p class="desc" style="margin-top:8px">${pts.length} de ${f.length} marcas con ambos datos. Ojo con los dominios globales (Kueski, PayJoy) que inflan tráfico, y los de marketing (Nu, Ualá) que lo subestiman — ver notas al pie.</p>`;}
+    `<p class="desc" style="margin-top:8px">${pts.length} of ${f.length} brands with both data points. Watch out for global domains (Kueski, PayJoy) that inflate traffic, and marketing domains (Nu, Ualá) that understate it — see footnotes.</p>`;}
 
 function renderReach(f){const rows=[...f].filter(b=>curF(b)!=null||b.fb!=null).sort((a,b)=>((curF(b)||0)+(b.fb||0))-((curF(a)||0)+(a.fb||0)));
-  if(!rows.length){document.getElementById("c-reach").innerHTML='<p class="desc">Sin datos de alcance para la selección.</p>';return;}
+  if(!rows.length){document.getElementById("c-reach").innerHTML='<p class="desc">No reach data for the selection.</p>';return;}
   const mx=Math.max(...rows.map(b=>(curF(b)||0)+(b.fb||0)),1);
   document.getElementById("c-reach").innerHTML=rows.map(b=>{
     const ig=curF(b)||0,fbf=b.fb||0,tot=ig+fbf;
     const segs=`<i style="width:${ig/mx*100}%;background:${brandColor(b)}" title="IG ${fmtK(ig)}"></i><i style="width:${fbf/mx*100}%;background:${brandColor(b)};opacity:.45" title="FB ${fmtK(fbf)}"></i>`;
-    return `<div class="stackrow"><div class="sh">${b.name}${b.self?'<span class="selfmark">TÚ</span>':''}<b>${fmtK(tot)}</b></div><div class="stack">${segs}</div></div>`;
+    return `<div class="stackrow"><div class="sh">${b.name}${b.self?'<span class="selfmark">YOU</span>':''}<b>${fmtK(tot)}</b></div><div class="stack">${segs}</div></div>`;
   }).join("")+`<div class="legend"><span><i style="background:var(--accent)"></i>Instagram</span><span><i style="background:var(--accent);opacity:.45"></i>Facebook</span></div>`;}
 
 const PILLAR_MAP=[
-  ["Tarjeta de crédito",["tarjeta de crédito","tarjeta payjoy","tarjeta"]],
-  ["BNPL / pagos a plazos",["bnpl","quincenas","a plazos","a meses","kueski pay","pagos flexibles"]],
-  ["Préstamos / crédito",["préstamos","kueski cash","crédito sin buró","garantía","crédito"]],
-  ["Ahorro / rendimiento",["ahorro","rendimiento","cajitas","cuenta nu","cuenta con"]],
-  ["Inversiones",["inversiones","acciones"]],
-  ["Educación financiera",["educación"]],
-  ["Inclusión financiera",["inclusión","para todos","historial","score"]],
-  ["Comercios / retail",["comercios","retail","moda","aliados"]],
-  ["Financiamiento de bienes",["celulares","hogar","financiamiento para"]],
-  ["Remesas",["remesas"]],
-  ["Seguridad / antifraude",["fraude","seguridad"]],
-  ["Cultura / campañas de marca",["cultura","campañas","historias"]]
+  ["Credit card",["credit card"]],
+  ["BNPL / installments",["bnpl","installment","bi-weekly","kueski pay","flexible payments"]],
+  ["Loans / credit",["loans","kueski cash","no bureau","collateral","credit with"]],
+  ["Savings / yield",["savings","yield","pockets","nu account","account ("]],
+  ["Investments",["investments","stocks"]],
+  ["Financial education",["education"]],
+  ["Financial inclusion",["inclusion","for everyone","history","score"]],
+  ["Merchants / retail",["merchant","retail","fashion"]],
+  ["Asset financing",["phone financing","home financing"]],
+  ["Remittances",["remittance"]],
+  ["Security / anti-fraud",["fraud","security"]],
+  ["Brand culture / campaigns",["culture","campaign","stories"]]
 ];
 function renderPillars(f){
   const rows=PILLAR_MAP.map(([label,keys])=>{let c=0;f.forEach(b=>{const hay=b.pillars.join(" ").toLowerCase();if(keys.some(k=>hay.includes(k)))c++;});return{name:label,v:c};})
-    .filter(r=>r.v>0).sort((a,b)=>b.v-a.v).map(r=>({name:r.name,meta:`${r.v} de ${f.length} marcas`,v:r.v,c:"var(--accent2)"}));
+    .filter(r=>r.v>0).sort((a,b)=>b.v-a.v).map(r=>({name:r.name,meta:`${r.v} of ${f.length} brands`,v:r.v,c:"var(--accent2)"}));
   rankRows(document.getElementById("c-pillars"),rows,v=>v+"/"+f.length);}
 
 /* ---------- Gantt ---------- */
@@ -546,7 +590,7 @@ function renderGantt(f){
   const names=new Set(f.map(b=>b.name));
   const camps=CAMPAIGNS.filter(c=>names.has(c.brand)).slice().sort((a,b)=>parseD(a.s)-parseD(b.s));
   const el=document.getElementById("c-gantt");
-  if(!camps.length){el.innerHTML='<p class="desc">Sin campañas registradas para esta selección.</p>';document.getElementById("l-gantt").innerHTML="";return;}
+  if(!camps.length){el.innerHTML='<p class="desc">No campaigns registered for this selection.</p>';document.getElementById("l-gantt").innerHTML="";return;}
   const d0=2024.0,d1=2026.95,span=d1-d0;const pos=v=>((v-d0)/span*100);
   const ticks=[];for(let y=2024;y<=2026;y++)for(let q=0;q<4;q++){const val=y+q*0.25;if(val<d0-0.01||val>d1)continue;ticks.push({val,lbl:`Q${q+1}'${(""+y).slice(2)}`});}
   const axis=`<div class="tl-axis">${ticks.map(t=>`<span class="tick" style="left:${pos(t.val)}%">${t.lbl}</span>`).join("")}</div>`;
@@ -556,11 +600,11 @@ function renderGantt(f){
       <div class="tltrack"><div class="${cls}" style="left:${L}%;width:${W}%;background:${CAT_COLOR[c.cat]}"></div><div class="tlnow" style="left:${pos(NOW)}%"></div></div></div>`;}).join("");
   el.innerHTML=axis+rows;
   const cats=[...new Set(camps.map(c=>c.cat))];
-  document.getElementById("l-gantt").innerHTML=cats.map(c=>`<span><i style="background:${CAT_COLOR[c]}"></i>${c}</span>`).join("")+`<span style="color:var(--dim)">rayado = fecha aprox · sin borde der. = en curso · línea verde = hoy</span>`;
+  document.getElementById("l-gantt").innerHTML=cats.map(c=>`<span><i style="background:${CAT_COLOR[c]}"></i>${c}</span>`).join("")+`<span style="color:var(--dim)">striped = approx date · no right edge = ongoing · green line = today</span>`;
 }
 function renderCampTable(){
   const names=new Set(filtered().map(b=>b.name));
-  let camps=CAMPAIGNS.filter(c=>names.has(c.brand)).map(c=>({...c,status:c.e?(parseD(c.e)<NOW?"Finalizada":"Programada"):"En curso"}));
+  let camps=CAMPAIGNS.filter(c=>names.has(c.brand)).map(c=>({...c,status:c.e?(parseD(c.e)<NOW?"Ended":"Scheduled"):"Ongoing"}));
   const k=state.csort,d=state.cdir;
   camps.sort((a,b)=>{if(k==="s"||k==="e"){const x=a[k]?parseD(a[k]):9999,y=b[k]?parseD(b[k]):9999;return(x-y)*d;}return((""+(a[k]||"")).localeCompare(""+(b[k]||"")))*d;});
   document.querySelectorAll("#tbl-camp thead th").forEach(th=>{th.classList.remove("up","down");if(th.dataset.k===k)th.classList.add(d>0?"up":"down");});
@@ -568,46 +612,46 @@ function renderCampTable(){
     <td class="name">${c.brand}</td><td class="name" style="font-weight:500">${c.name}</td>
     <td style="text-align:left"><span class="tag" style="border-color:${CAT_COLOR[c.cat]};color:${CAT_COLOR[c.cat]}">${c.cat}</span></td>
     <td>${fmtDate(c.s)}${c.approxS?" ~":""}</td><td>${c.e?fmtDate(c.e)+(c.approxE?" ~":""):"—"}</td>
-    <td style="text-align:left"><span class="pill-st ${c.status==='Finalizada'?'off':'on'}">${c.status}</span></td></tr>`).join("");
+    <td style="text-align:left"><span class="pill-st ${c.status==='Ended'?'off':'on'}">${c.status}</span></td></tr>`).join("");
 }
 
-/* ---------- Vuelo de anuncios (muestra) ---------- */
+/* ---------- Ad flight (sample) ---------- */
 function renderFlight(f){
   const names=new Set(f.map(b=>b.name));
   const flights=FLIGHT_SAMPLE.filter(x=>names.has(x.brand)).slice().sort((a,b)=>parseD(a.s)-parseD(b.s));
   const el=document.getElementById("c-flight");
-  if(!flights.length){el.innerHTML='<p class="desc">Selecciona marcas para ver la muestra de vuelo de anuncios.</p>';return;}
+  if(!flights.length){el.innerHTML='<p class="desc">Select brands to see the ad-flight sample.</p>';return;}
   const d0=2026.28,d1=NOW+0.02,span=d1-d0;const pos=v=>((v-d0)/span*100);
-  const M=["ene","feb","mar","abr","may","jun","jul"];const ticks=[];for(let m=4;m<=7;m++)ticks.push({val:2026+((m-1)*30)/365,lbl:M[m-1]});
+  const M=["Jan","Feb","Mar","Apr","May","Jun","Jul"];const ticks=[];for(let m=4;m<=7;m++)ticks.push({val:2026+((m-1)*30)/365,lbl:M[m-1]});
   const axis=`<div class="tl-axis" style="--lblw:230px">${ticks.map(t=>`<span class="tick" style="left:${pos(t.val)}%">${t.lbl}</span>`).join("")}</div>`;
   const rows=flights.map(x=>{const s=parseD(x.s),e=x.e?parseD(x.e):NOW;const L=pos(s),W=Math.max(2,pos(e)-pos(s));
     const days=Math.round((e-s)*365);const on=!x.e;
-    return `<div class="tlrow" style="--lblw:230px"><div class="tll"><div class="nm">${x.label}</div><div class="mt">${x.brand} · ${on?'<span style="color:var(--up)">activo '+days+'d</span>':'finalizó · '+days+'d'} · inicio ${fmtDate(x.s)}</div></div>
+    return `<div class="tlrow" style="--lblw:230px"><div class="tll"><div class="nm">${x.label}</div><div class="mt">${x.brand} · ${on?'<span style="color:var(--up)">active '+days+'d</span>':'ended · '+days+'d'} · start ${fmtDate(x.s)}</div></div>
       <div class="tltrack"><div class="tlbar${on?" ongoing":""}" style="left:${L}%;width:${W}%;background:${on?'var(--accent)':'var(--dim)'}"></div></div></div>`;}).join("");
   el.innerHTML=axis+rows;
 }
 
-/* ---------- Crecimiento diario ---------- */
+/* ---------- Daily growth ---------- */
 function renderDaily(f){
   const top=[...f].filter(b=>curF(b)!=null).sort((a,b)=>curF(b)-curF(a)).slice(0,6);
   const maxHist=Math.max(...top.map(b=>b.followersHist.length),1);
   const badge=document.getElementById("daily-badge");
-  if(!top.length){document.getElementById("c-daily").innerHTML='<p class="desc">Sin datos de seguidores para la selección.</p>';document.getElementById("l-daily").innerHTML="";return;}
+  if(!top.length){document.getElementById("c-daily").innerHTML='<p class="desc">No follower data for the selection.</p>';document.getElementById("l-daily").innerHTML="";return;}
   if(maxHist>=2){
     const base=top.reduce((a,b)=>b.followersHist.length>a.followersHist.length?b:a,top[0]);
-    const labels=base.followersHist.map(hh=>{const[,m,d]=hh.d.split("-");const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return (+d)+" "+M[+m-1];});
+    const labels=base.followersHist.map(hh=>{const[,m,d]=hh.d.split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return (+d)+" "+M[+m-1];});
     const series=top.map(b=>({pts:b.followersHist.map(hh=>hh.v),color:brandColor(b)}));
     document.getElementById("c-daily").innerHTML=svgLines(series,labels,{h:300});
-    document.getElementById("l-daily").innerHTML=top.map(b=>`<span><i style="background:${brandColor(b)}"></i>${b.name}</span>`).join("")+`<span style="color:var(--up)">línea real · ${maxHist} snapshots</span>`;
-    badge.className="badge live";badge.textContent="datos reales";
+    document.getElementById("l-daily").innerHTML=top.map(b=>`<span><i style="background:${brandColor(b)}"></i>${b.name}</span>`).join("")+`<span style="color:var(--up)">real line · ${maxHist} snapshots</span>`;
+    badge.className="badge live";badge.textContent="real data";
     return;
   }
-  const DAYS=14;const labels=[];for(let i=DAYS-1;i>=0;i--){const day=22-i;labels.push((day>0?day:30+day)+(day>0?" jul":" jun"));}
+  const DAYS=14;const labels=[];for(let i=DAYS-1;i>=0;i--){const day=22-i;labels.push((day>0?day:30+day)+(day>0?" Jul":" Jun"));}
   const series=top.map((b,idx)=>{const rng=mulberry32(1000+idx*97+(curF(b)||1000)%1000);const cur=curF(b);const g=0.0016+rng()*0.002;
     const pts=[];for(let i=DAYS-1;i>=0;i--){const noise=1+(rng()-0.5)*0.01;pts.unshift(Math.round(cur/Math.pow(1+g,i)*noise));}
     pts[DAYS-1]=cur;return{pts,color:brandColor(b),dash:"4 3"};});
   document.getElementById("c-daily").innerHTML=svgLines(series,labels,{h:300});
-  document.getElementById("l-daily").innerHTML=top.map(b=>`<span><i style="background:${brandColor(b)}"></i>${b.name}</span>`).join("")+`<span style="color:var(--dim)">punteado = proyección de muestra · punto = dato real de hoy</span>`;
+  document.getElementById("l-daily").innerHTML=top.map(b=>`<span><i style="background:${brandColor(b)}"></i>${b.name}</span>`).join("")+`<span style="color:var(--dim)">dashed = sample projection · dot = today's real data</span>`;
 }
 
 /* ---------- Insights ---------- */
@@ -621,18 +665,18 @@ function renderInsights(f){
   const ongoing=camps.filter(c=>!c.e||parseD(c.e)>NOW).length;
   const self=f.find(b=>b.self);
   const ins=[];
-  if(byF[0])ins.push({ic:"👑",h:"Mayor audiencia IG",t:`<b>${byF[0].name}</b> lidera con <b>${fmtK(curF(byF[0]))}</b> seguidores en Instagram.`});
-  if(byFB[0])ins.push({ic:"📘",h:"Dominio en Facebook",t:`<b>${byFB[0].name}</b> encabeza FB con <b>${fmtK(byFB[0].fb)}</b> seguidores — canal donde Nubank y Ualá pesan más que en IG.`});
-  if(byV[0])ins.push({ic:"🌐",h:"Más tráfico web",t:`<b>${byV[0].name}</b> recibe ~<b>${fmtK(byV[0].visits)}</b> visitas/mes (dominio global — ver notas).`});
-  if(topAd)ins.push({ic:"📣",h:"Más agresivo en ads",t:`<b>${topAd.name}</b> corre <b>${topAd.ads.active}</b> anuncios activos en Meta.`});
-  else ins.push({ic:"🕵️",h:"Ángulo ciego de ads",t:`El conteo exacto de anuncios en Meta no es rastreable sin captura diaria de la Ad Library — todas figuran como anunciantes activos.`});
-  if(self)ins.push({ic:"⭐",h:"Tu posición",t:curF(self)!=null?`<b>PayJoy</b> está en el puesto <b>#${byF.findIndex(b=>b.self)+1}</b> de ${byF.length} por audiencia IG (~${fmtK(curF(self))}), pero <b>#${byV.findIndex(b=>b.self)+1}</b> por tráfico web.`:`Faltan datos sociales de <b>PayJoy</b> para ubicarte — se llenan en el próximo snapshot.`});
-  ins.push({ic:"🗓️",h:"Movimientos vivos",t:`<b>${ongoing}</b> campañas/lanzamientos en curso. Las campañas de marca con celebridades (Belinda, Vanessa Huppenkothen) marcan la pauta en 2026.`});
-  ins.push({ic:"🏦",h:"Dos modelos compitiendo",t:`Nubank y Ualá ya operan con licencia bancaria; Stori bajo SOFIPO; Kueski y Aplazo dominan el BNPL. PayJoy juega el ángulo del crédito con garantía para el no bancarizado.`});
+  if(byF[0])ins.push({ic:"👑",h:"Top IG audience",t:`<b>${byF[0].name}</b> leads with <b>${fmtK(curF(byF[0]))}</b> Instagram followers.`});
+  if(byFB[0])ins.push({ic:"📘",h:"Facebook dominance",t:`<b>${byFB[0].name}</b> leads FB with <b>${fmtK(byFB[0].fb)}</b> followers — a channel where Nubank and Ualá weigh more than on IG.`});
+  if(byV[0])ins.push({ic:"🌐",h:"Most web traffic",t:`<b>${byV[0].name}</b> gets ~<b>${fmtK(byV[0].visits)}</b> visits/mo (global domain — see notes).`});
+  if(topAd)ins.push({ic:"📣",h:"Most aggressive in ads",t:`<b>${topAd.name}</b> runs <b>${topAd.ads.active}</b> active ads on Meta.`});
+  else ins.push({ic:"🕵️",h:"Ads blind spot",t:`The exact number of Meta ads isn't trackable without daily Ad Library capture — all brands appear as active advertisers.`});
+  if(self)ins.push({ic:"⭐",h:"Your position",t:curF(self)!=null?`<b>PayJoy</b> ranks <b>#${byF.findIndex(b=>b.self)+1}</b> of ${byF.length} by IG audience (~${fmtK(curF(self))}), but <b>#${byV.findIndex(b=>b.self)+1}</b> by web traffic.`:`Missing PayJoy social data to place you — fills with the next snapshot.`});
+  ins.push({ic:"🗓️",h:"Live moves",t:`<b>${ongoing}</b> campaigns/launches in progress. Celebrity brand campaigns (Belinda, Vanessa Huppenkothen) set the tone in 2026.`});
+  ins.push({ic:"🏦",h:"Two competing models",t:`Nubank and Ualá already operate with a banking license; Stori under SOFIPO; Kueski and Aplazo dominate BNPL. PayJoy plays the collateral-credit angle for the underbanked.`});
   document.getElementById("c-ins").innerHTML=ins.map(i=>`<div class="ins"><div class="ic">${i.ic}</div><div><div class="ih">${i.h}</div><div class="it">${i.t}</div></div></div>`).join("");
 }
 
-/* ---------- Tabla ---------- */
+/* ---------- Table ---------- */
 function renderTable(){
   const f=filtered().slice();const k=state.sort,d=state.dir;
   const get=(b,k)=>k==="followers"?(curF(b)??-1):k==="adsActive"?((b.ads&&b.ads.active)??-1):(k==="users"||k==="apps")?(b[k]||""):b[k];
@@ -641,30 +685,30 @@ function renderTable(){
   const cell=(v,fmt)=>v==null?'<td class="na">—</td>':`<td>${fmt?fmt(v):v}</td>`;
   const scell=v=>v?`<td style="font-family:var(--mono)">${v}</td>`:'<td class="na">—</td>';
   document.getElementById("tbody").innerHTML=f.map(b=>`<tr class="${b.self?'self':''}">
-    <td class="name">${b.name}${b.self?'<span class="selfmark">TÚ</span>':''}<div style="font-family:var(--mono);font-size:10px;color:var(--dim);font-weight:400">${b.handle}</div></td>
+    <td class="name">${b.name}${b.self?'<span class="selfmark">YOU</span>':''}<div style="font-family:var(--mono);font-size:10px;color:var(--dim);font-weight:400">${b.handle}</div></td>
     ${cell(curF(b),fmtK)}${cell(b.fb,fmtK)}${cell(b.visits,fmtK)}${scell(b.apps)}
     ${cell(b.posts,fmtN)}
-    ${b.ads&&b.ads.active!=null?`<td>${b.ads.active}</td>`:'<td class="na">s/d</td>'}
+    ${b.ads&&b.ads.active!=null?`<td>${b.ads.active}</td>`:'<td class="na">n/v</td>'}
     <td class="name" style="text-align:right;font-family:var(--mono);font-weight:600">${b.users||'<span class="na">—</span>'}</td>
   </tr>`).join("");
 }
 
-/* ---------- Fichas ---------- */
+/* ---------- Cards ---------- */
 function renderCards(f){
   document.getElementById("c-cards").innerHTML=[...f].sort((a,b)=>(curF(b)||-1)-(curF(a)||-1)).map(b=>{
-    const ads=(!b.ads||b.ads.active==null)?`<span class="k">Ads Meta</span><span style="color:var(--dim)">anunciante activo · conteo en captura</span>`
-      :`<span class="k">Ads Meta</span><b>${b.ads.active}</b> activos · ~${b.ads.week} creativos/sem`;
-    const rec=b.recent&&b.recent.length?`<ul>${b.recent.map(r=>`<li>${r}</li>`).join("")}</ul>`:'<span style="color:var(--dim)">sin movimientos registrados aún</span>';
+    const ads=(!b.ads||b.ads.active==null)?`<span class="k">Meta ads</span><span style="color:var(--dim)">active advertiser · count via capture</span>`
+      :`<span class="k">Meta ads</span><b>${b.ads.active}</b> active · ~${b.ads.week} creatives/wk`;
+    const rec=b.recent&&b.recent.length?`<ul>${b.recent.map(r=>`<li>${r}</li>`).join("")}</ul>`:'<span style="color:var(--dim)">no moves recorded yet</span>';
     return `<div class="bcard${b.self?' self':''}">
-      <div class="bh"><div><div class="nm">${b.name}${b.self?'<span class="selfmark">TÚ</span>':''}</div><div class="hd">${b.handle}</div></div><span class="tag" style="border-color:${brandColor(b)};color:${brandColor(b)}">${b.users||"—"}</span></div>
-      <div class="sg"><div class="s"><div class="k">Seguidores IG</div><div class="v ${curF(b)==null?'sm':''}">${curF(b)==null?'—':fmtK(curF(b))}</div></div>
+      <div class="bh"><div><div class="nm">${b.name}${b.self?'<span class="selfmark">YOU</span>':''}</div><div class="hd">${b.handle}</div></div><span class="tag" style="border-color:${brandColor(b)};color:${brandColor(b)}">${b.users||"—"}</span></div>
+      <div class="sg"><div class="s"><div class="k">IG followers</div><div class="v ${curF(b)==null?'sm':''}">${curF(b)==null?'—':fmtK(curF(b))}</div></div>
         <div class="s"><div class="k">Facebook</div><div class="v ${b.fb==null?'sm':''}">${b.fb==null?'—':fmtK(b.fb)}</div></div>
-        <div class="s"><div class="k">Visitas/mes</div><div class="v ${b.visits==null?'sm':''}">${b.visits==null?'—':fmtK(b.visits)}</div></div>
+        <div class="s"><div class="k">Visits/mo</div><div class="v ${b.visits==null?'sm':''}">${b.visits==null?'—':fmtK(b.visits)}</div></div>
         <div class="s"><div class="k">Posts</div><div class="v ${b.posts==null?'sm':''}">${b.posts==null?'—':fmtN(b.posts)}</div></div></div>
       <div class="adsline">${ads}</div>
-      <div class="adsline"><span class="k">Descargas app</span>${b.apps?`<b>${b.apps}</b>`:'<span style="color:var(--dim)">s/d</span>'}</div>
-      <div><span class="k" style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);display:block;margin-bottom:6px">Pilares</span><div class="pilltags">${b.pillars.map(p=>`<span class="pt">${p}</span>`).join("")}</div></div>
-      <div class="recent"><span class="k">Actividad reciente</span>${rec}</div>
+      <div class="adsline"><span class="k">App downloads</span>${b.apps?`<b>${b.apps}</b>`:'<span style="color:var(--dim)">n/v</span>'}</div>
+      <div><span class="k" style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);display:block;margin-bottom:6px">Pillars</span><div class="pilltags">${b.pillars.map(p=>`<span class="pt">${p}</span>`).join("")}</div></div>
+      <div class="recent"><span class="k">Recent activity</span>${rec}</div>
       <div class="cardnote">${b.note}</div>
     </div>`;
   }).join("");
@@ -673,7 +717,7 @@ function renderCards(f){
 /* ---------- master ---------- */
 function render(){
   const f=filtered();
-  document.getElementById("count").textContent=f.length+" marcas";
+  document.getElementById("count").textContent=f.length+" brands";
   renderKPIs(f);renderFollowers(f);renderVisits(f);renderAds(f);renderFB(f);renderScatter(f);
   renderReach(f);renderPillars(f);renderGantt(f);renderCampTable();renderFlight(f);renderDaily(f);
   renderInsights(f);renderTable();renderCards(f);
