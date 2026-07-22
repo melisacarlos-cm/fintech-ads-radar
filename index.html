@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fintech Ads Radar — Benchmark competitivo (México)</title>
+<style>
+  :root{
+    --bg:#0D0F16; --panel:#151925; --panel2:#1D2331; --line:#2A3242;
+    --hi:#EEF1F7; --mid:#9DA9BE; --dim:#66718A;
+    --accent:#8B5CF6; --accent2:#2DD4A7;
+    --up:#34D399; --down:#F87171; --warn:#FBBF24;
+    --camp:#8B5CF6; --prod:#F472B6; --alia:#60A5FA; --regu:#2DD4A7; --fin:#FBBF24; --hito:#F87171;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+    --sans:"Helvetica Neue","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+    radial-gradient(1100px 560px at 88% -8%, rgba(139,92,246,.14), transparent 60%),
+    radial-gradient(820px 460px at -6% 8%, rgba(45,212,167,.09), transparent 55%),
+    var(--bg);
+    color:var(--hi);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45;}
+  .app{max-width:1240px;margin:0 auto;padding:26px 22px 64px;}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
+
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);}
+  .brand{display:flex;flex-direction:column;gap:7px;}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;}
+  h1{margin:0;font-size:29px;line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance;}
+  h1 span{color:var(--accent);}
+  .sub{color:var(--mid);font-size:13.5px;max-width:64ch;}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .badge{font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mid);white-space:nowrap;}
+  .badge.live{border-color:rgba(52,211,153,.35);color:var(--up);background:rgba(52,211,153,.07);display:inline-flex;align-items:center;gap:6px;}
+  .badge.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--up);animation:pulse 2.2s infinite;}
+  .badge.sample{border-color:rgba(251,191,36,.4);color:var(--warn);background:rgba(251,191,36,.08);}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 6px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  @media (prefers-reduced-motion:reduce){.badge.live::before{animation:none}}
+
+  .filters{position:sticky;top:0;z-index:20;margin:16px -22px 0;padding:13px 22px;background:rgba(13,15,22,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .flabel{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700;min-width:64px;}
+  .chip{font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mid);cursor:pointer;transition:.14s;white-space:nowrap;font-family:inherit;}
+  .chip:hover{border-color:var(--accent);color:var(--hi);}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#12101a;font-weight:700;}
+  .count{color:var(--mid);font-size:12.5px;font-family:var(--mono);}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px;margin-top:20px;}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;gap:6px;min-height:104px;}
+  .kpi .kl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700;}
+  .kpi .kv{font-size:26px;font-weight:800;font-family:var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .kpi .kv small{font-size:14px;color:var(--mid);}
+  .kpi .kf{margin-top:auto;font-size:11.5px;color:var(--mid);}
+  .kpi .kf b{color:var(--hi);font-family:var(--mono);}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0;}
+  .card.wide{grid-column:1 / -1;}
+  .card h2{margin:0 0 2px;font-size:15px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .card .desc{margin:0 0 13px;font-size:12.5px;color:var(--mid);}
+  .chart{width:100%;height:auto;display:block;}
+  text.axis{fill:var(--dim);font-size:10px;font-family:var(--mono);}
+  text.axistitle{fill:var(--mid);font-size:10.5px;font-weight:600;letter-spacing:.03em;}
+  line.grid{stroke:var(--line);stroke-width:1;}
+  line.bench{stroke:var(--accent2);stroke-width:1.4;stroke-dasharray:5 4;opacity:.85;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mid);}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+
+  .rank{display:flex;flex-direction:column;gap:9px;}
+  .rrow{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;}
+  .rrow .rnk{font-family:var(--mono);font-size:12px;color:var(--dim);text-align:right;}
+  .rrow .rname{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .rrow .rmeta{font-size:11px;color:var(--dim);}
+  .rrow .rval{font-family:var(--mono);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;}
+  .rbar{grid-column:2 / -1;height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-top:-3px;}
+  .rbar > i{display:block;height:100%;border-radius:4px;}
+  .selfmark{font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--bg);background:var(--accent2);padding:1px 5px;border-radius:4px;vertical-align:middle;margin-left:5px;}
+
+  .stackrow{margin-bottom:14px;}
+  .stackrow:last-child{margin-bottom:0;}
+  .stackrow .sh{font-size:12px;color:var(--mid);margin-bottom:6px;display:flex;justify-content:space-between;}
+  .stackrow .sh b{color:var(--hi);font-family:var(--mono);}
+  .stack{display:flex;height:14px;border-radius:5px;overflow:hidden;background:var(--panel2);}
+  .stack > i{height:100%;display:block;}
+
+  .tl-axis{position:relative;height:20px;margin-left:var(--lblw,168px);border-bottom:1px solid var(--line);margin-bottom:8px;}
+  .tl-axis .tick{position:absolute;top:0;transform:translateX(-50%);font-size:9.5px;color:var(--dim);font-family:var(--mono);}
+  .tlrow{display:grid;grid-template-columns:var(--lblw,168px) 1fr;gap:10px;align-items:center;margin-bottom:7px;}
+  .tlrow .tll{min-width:0;}
+  .tlrow .tll .nm{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .tlrow .tll .mt{font-size:10px;color:var(--dim);}
+  .tltrack{position:relative;height:20px;background:var(--panel2);border-radius:5px;overflow:hidden;}
+  .tlbar{position:absolute;top:3px;height:14px;border-radius:4px;min-width:4px;}
+  .tlbar.ongoing{border-top-right-radius:0;border-bottom-right-radius:0;}
+  .tlbar.approx{opacity:.62;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 4px,transparent 4px 8px);}
+  .tlnow{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--up);opacity:.7;}
+
+  .tablewrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:760px;}
+  thead th{position:sticky;top:0;background:var(--panel2);text-align:right;padding:10px 12px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mid);font-weight:700;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line);}
+  thead th:first-child,tbody td:first-child{text-align:left;}
+  thead th.up::after{content:" ▲";color:var(--accent);}
+  thead th.down::after{content:" ▼";color:var(--accent);}
+  tbody td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  tbody td.name{font-family:var(--sans);font-weight:600;text-align:left;}
+  tbody tr:hover{background:var(--panel2);}
+  tbody tr.self{background:rgba(45,212,167,.06);}
+  tbody td.na{color:var(--dim);}
+  .tag{font-family:var(--sans);font-size:10.5px;padding:2px 7px;border-radius:5px;background:var(--panel2);color:var(--mid);border:1px solid var(--line);}
+  .pill-st{font-family:var(--sans);font-size:10px;padding:1px 7px;border-radius:999px;}
+  .pill-st.on{background:rgba(52,211,153,.14);color:var(--up);}
+  .pill-st.off{background:rgba(102,113,138,.18);color:var(--dim);}
+
+  .insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:12px;}
+  .ins{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:11px;}
+  .ins .ic{font-size:19px;line-height:1;flex:none;}
+  .ins .ih{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:3px;}
+  .ins .it{font-size:12.5px;color:var(--mid);}
+  .ins .it b{color:var(--hi);font-weight:700;}
+
+  .bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .bcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 17px;display:flex;flex-direction:column;gap:12px;}
+  .bcard.self{border-color:rgba(45,212,167,.5);box-shadow:0 0 0 1px rgba(45,212,167,.2);}
+  .bcard .bh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .bcard .bh .nm{font-size:16px;font-weight:800;letter-spacing:-.01em;}
+  .bcard .bh .hd{font-family:var(--mono);font-size:11px;color:var(--dim);}
+  .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .sg .s{background:var(--panel);padding:9px 10px;}
+  .sg .s .k{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);}
+  .sg .s .v{font-family:var(--mono);font-weight:700;font-size:15px;margin-top:2px;font-variant-numeric:tabular-nums;}
+  .sg .s .v.sm{font-size:12px;color:var(--dim);}
+  .pilltags{display:flex;flex-wrap:wrap;gap:6px;}
+  .pt{font-size:11px;background:var(--panel2);color:var(--mid);padding:3px 8px;border-radius:6px;border:1px solid var(--line);}
+  .adsline{font-size:12px;display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);}
+  .adsline .k{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);}
+  .adsline b{font-family:var(--mono);color:var(--hi);}
+  .recent{font-size:12px;color:var(--mid);}
+  .recent .k{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);display:block;margin-bottom:5px;}
+  .recent ul{margin:0;padding-left:15px;} .recent li{margin-bottom:2px;}
+  .cardnote{font-size:11px;color:var(--dim);border-top:1px dashed var(--line);padding-top:9px;}
+
+  footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;}
+  footer b{color:var(--mid);}
+  footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  footer ul{margin:8px 0 0;padding-left:18px;} footer li{margin:4px 0;line-height:1.5;}
+  .keyrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;}
+
+  @media(max-width:860px){.grid{grid-template-columns:1fr;}.bgrid{grid-template-columns:1fr;}h1{font-size:23px;}footer .cols{grid-template-columns:1fr;}.sg{grid-template-columns:repeat(2,1fr);}:root{--lblw:120px;}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="kicker">Fintech Ads Radar · México</div>
+      <h1>Benchmark competitivo de <span>fintechs de financiamiento</span></h1>
+      <p class="sub">Presencia en Instagram/Facebook, tráfico web, descargas de app y actividad publicitaria en Meta de los principales competidores de PayJoy en México — vista consolidada por temas y estadísticas, desglose por marca, timeline de campañas y tracking diario.</p>
+    </div>
+    <div class="badges">
+      <span class="badge live">Tracking activo</span>
+      <span class="badge" id="b-date">Snapshot · —</span>
+      <span class="badge">Datos reales best-effort</span>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="Filtros">
+    <div class="frow">
+      <span class="flabel">Marca</span>
+      <div id="fbrand" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      <span style="flex:1"></span>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2>Seguidores en Instagram</h2>
+      <p class="desc">Tamaño de audiencia por marca (snapshot real de hoy).</p>
+      <div class="rank" id="c-followers"></div>
+    </div>
+
+    <div class="card">
+      <h2>Visitas web mensuales</h2>
+      <p class="desc">Tráfico estimado al sitio de cada marca (Similarweb/Semrush). Ver notas de dominio abajo.</p>
+      <div class="rank" id="c-visits"></div>
+    </div>
+
+    <div class="card">
+      <h2>Anuncios activos en Meta</h2>
+      <p class="desc">Vía Meta Ad Library (México). “s/d” = conteo no verificado programáticamente.</p>
+      <div class="rank" id="c-ads"></div>
+    </div>
+
+    <div class="card">
+      <h2>Facebook — seguidores</h2>
+      <p class="desc">Audiencia en la página de Facebook por marca.</p>
+      <div class="rank" id="c-fb"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Visitas web vs. audiencia en Instagram</h2>
+      <p class="desc">Cada burbuja es una marca; eje X = seguidores IG, eje Y = visitas web/mes, tamaño = nº de posts.</p>
+      <div id="c-scatter"></div>
+    </div>
+
+    <div class="card">
+      <h2>Alcance combinado por red</h2>
+      <p class="desc">Distribución de audiencia entre Instagram y Facebook por marca.</p>
+      <div id="c-reach"></div>
+    </div>
+
+    <div class="card">
+      <h2>Prevalencia de pilares de contenido</h2>
+      <p class="desc">Cuántas de las marcas usan cada pilar (medible en perfiles públicos).</p>
+      <div class="rank" id="c-pillars"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Timeline de campañas y movimientos por tema <span class="badge live" style="border-color:rgba(52,211,153,.35)">fechas reales</span></h2>
+      <p class="desc">Inicio y fin real de cada campaña, lanzamiento, ronda o hito (fuente: prensa del sector). Barra rayada = fecha aproximada · sin borde derecho = en curso.</p>
+      <div id="c-gantt"></div>
+      <div class="legend" id="l-gantt" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Fechas de campañas — detalle</h2>
+      <p class="desc">Inicio / fin por movimiento, ordenable. Clic en el encabezado.</p>
+      <div class="tablewrap"><table id="tbl-camp">
+        <thead><tr>
+          <th data-k="brand">Marca</th><th data-k="name">Movimiento / campaña</th><th data-k="cat">Categoría</th>
+          <th data-k="s">Inicio</th><th data-k="e">Fin</th><th data-k="status">Estado</th>
+        </tr></thead><tbody id="camp-body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Vuelo de anuncios (inicio/fin por ad) <span class="badge sample">◆ muestra — se llena con la captura diaria</span></h2>
+      <p class="desc">Estructura de fechas por anuncio individual. La Meta Ad Library muestra la fecha de inicio de cada ad; el agente diario la captura y estas barras se vuelven reales. Hoy se muestra una muestra ilustrativa.</p>
+      <div id="c-flight"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Crecimiento de seguidores — tracking diario <span class="badge sample" id="daily-badge">◆ proyección de muestra</span></h2>
+      <p class="desc">Hoy es la línea base (punto sólido = dato real). La línea punteada es una proyección de muestra: se reemplaza por la curva real conforme se acumulan snapshots diarios.</p>
+      <div id="c-daily"></div>
+      <div class="legend" id="l-daily"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Conclusiones automáticas</h2>
+      <p class="desc">Lectura de la selección actual.</p>
+      <div class="insights" id="c-ins"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Detalle por marca</h2>
+      <p class="desc">Clic en un encabezado para ordenar. “—” = dato no disponible en fuente pública.</p>
+      <div class="tablewrap"><table id="tbl">
+        <thead><tr>
+          <th data-k="name">Marca</th>
+          <th data-k="followers">Seguidores IG</th><th data-k="fb">Facebook</th>
+          <th data-k="visits">Visitas web</th><th data-k="apps">Descargas app</th>
+          <th data-k="posts">Posts</th><th data-k="adsActive">Ads activos</th>
+          <th data-k="users">Escala MX</th>
+        </tr></thead><tbody id="tbody"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Ficha por marca</h2>
+      <p class="desc">Métricas, pilares y movimientos recientes de cada competidor.</p>
+      <div class="bgrid" id="c-cards"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <b>Metodología, fuentes y límites honestos.</b>
+    <div class="cols" style="margin-top:10px">
+      <div>
+        <p><b>De dónde salen los datos.</b> Seguidores IG/FB y posts: perfiles públicos y agregadores (StarNgage, SpeakRJ, SocialBlade). Visitas web: <b>Similarweb / Semrush</b> (estimado). Descargas de app: <b>AppBrain / Sensor Tower</b>. Anuncios activos: <b>Meta Ad Library</b> filtrada a México. Campañas, rondas y movimientos: prensa del sector (Expansión, El Universal, PRNewswire, BusinessWire, LatamFintech, RoastBrief, Merca2.0). Benchmark de engagement: <b>Rival IQ · Servicios financieros</b>.</p>
+        <div class="keyrow">
+          <span style="color:var(--up)">■ real</span>
+          <span style="color:var(--warn)">◆ muestra / proyección</span>
+          <span>— = no público</span>
+          <span>s/d = sin conteo verificado</span>
+        </div>
+      </div>
+      <div>
+        <ul>
+          <li><b>Nota de dominios web:</b> nu.com.mx y uala.mx son dominios de marketing (el uso real es in-app), así que <b>subestiman</b> su escala. payjoy.com y kueski.com son dominios globales, no solo México, así que su tráfico está <b>inflado</b> frente a competidores MX-only. Cifras de Stori/Ualá/Aplazo/PayJoy derivadas de un total móvil de 3 meses ÷ 3.</li>
+          <li>La <b>Meta Ad Library</b> es JS-renderizada y no expone API pública de conteo para servicios financieros; los conteos requieren captura manual/diaria — hasta entonces, “s/d”.</li>
+          <li>El <b>engagement rate</b> de estas cuentas no lo publica ningún agregador accesible → no se reporta a nivel post, no inventado.</li>
+          <li>Kueski opera varias cuentas (@kueskipay 63K y @mikueski 19K); se usa la de mayor audiencia. PayJoy se incluye como <b>referencia propia</b>, no como competidor.</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   DATOS — snapshot. El agente diario actualiza este bloque
+   (o vía update.py + today.json) y re-publica al mismo link.
+   Añadir una entrada a followersHist por marca cada día activa
+   el % de crecimiento real. null = no disponible públicamente.
+============================================================ */
+const SNAPSHOT_DATE = "2026-07-22";
+const NOW = 2026.55890;                 // 22 jul 2026 en años decimales
+const BENCH = { er:0.09, postsWeek:4.5, src:"Rival IQ · Servicios financieros" };
+
+const COLORS_BRAND = {
+  "Nubank":"#8B5CF6", "Ualá":"#F472B6", "Stori":"#2DD4A7",
+  "Kueski":"#FBBF24", "Aplazo":"#60A5FA", "PayJoy":"#F97316"
+};
+
+const BRANDS = [
+  { name:"Nubank", handle:"@nu.mx", self:false,
+    followersHist:[{d:"2026-07-22",v:253000}], following:10, posts:968,
+    er:null, avgLikes:null, avgComments:null, fb:552000, visits:1750000, apps:"~3M/mes MX", users:"15M+ clientes",
+    ads:{active:null,week:null,mix:null},
+    pillars:["Educación financiera","Tarjeta de crédito","Cuenta Nu (débito)","Cajitas / ahorro","Historias de clientes","Cultura de marca"],
+    recent:["Campaña “Toma la Decisión NU” con Belinda (nov 2025)","Autorización para operar como banco (jul 2026)","Supera 15M clientes (abr 2026)","Licencia bancaria CNBV (abr 2025)"],
+    note:"Neobanco líder. ~15M+ clientes en México (Q2 2026). Primera Sofipo en convertirse en banco. App ~3M descargas/mes MX (Sensor Tower). ER y conteo de ads de Meta no públicos." },
+  { name:"Ualá", handle:"@uala_mex", self:false,
+    followersHist:[{d:"2026-07-22",v:26000}], following:49, posts:583,
+    er:null, avgLikes:null, avgComments:null, fb:400000, visits:74000, apps:null, users:"~3M usuarios",
+    ads:{active:null,week:null,mix:null},
+    pillars:["Tarjeta de crédito sin historial","Cuenta con rendimiento (15%)","Inversiones / Acciones","Remesas sin costo","Portabilidad de nómina","Educación financiera"],
+    recent:["Lanza “Acciones” (EE.UU. desde $20 MXN) (mar 2026)","Campaña “Tu banco como debería ser hoy” (2026)","Tarjeta de crédito garantizada 99% aprobación (2024)","Portabilidad de nómina 15% (abr 2024)"],
+    note:"Neobanco con licencia bancaria propia (ABC Capital). ~3M usuarios en México, top 10 por número de cuentas. IG chico vs. FB (~400K); uala.mx es dominio de marketing (subestima tráfico real in-app)." },
+  { name:"Stori", handle:"@stori.card", self:false,
+    followersHist:[{d:"2026-07-22",v:96000}], following:8, posts:1025,
+    er:null, avgLikes:null, avgComments:null, fb:166000, visits:131000, apps:"10M+ instalaciones", users:"~3.7M usuarios",
+    ads:{active:null,week:null,mix:null},
+    pillars:["Tarjeta de crédito para todos","Historial / score crediticio","Educación financiera","Inclusión financiera","Ahorro con rendimiento","Prevención de fraude"],
+    recent:["Ajustes a la tarjeta Stori Black (Q1 2026)","Rentabilidad sostenible + meta IPO 2027 (2025)","Ronda US$212M (ago 2024)","Adquiere SOFIPO MasCaja (jul 2024)"],
+    note:"Tarjeta de crédito para no bancarizados. ~3.7M usuarios. Unicornio bajo licencia SOFIPO. Límites desde $500. App 10M+ instalaciones (AppBrain)." },
+  { name:"Kueski", handle:"@kueskipay", self:false,
+    followersHist:[{d:"2026-07-22",v:63000}], following:141, posts:916,
+    er:null, avgLikes:null, avgComments:null, fb:334000, visits:4900000, apps:"~430K últ. 30d", users:"40M préstamos",
+    ads:{active:null,week:null,mix:null},
+    pillars:["Kueski Pay / BNPL","Préstamos en línea (Kueski Cash)","Compras a meses / quincenas","Promociones con comercios","Educación financiera","Campañas de marca"],
+    recent:["Campaña “La vida no espera” con Vanessa Huppenkothen (may 2026)","Supera 40M préstamos otorgados (may 2026)","Pago en tiendas físicas (abr 2025)","Amazon México × Kueski Pay (feb 2024)"],
+    note:"BNPL + préstamos en línea, líder en LatAm. +40M préstamos, +11,000 tiendas con Kueski Pay. IG: @kueskipay (63K) + @mikueski (19K). kueski.com es dominio global (tráfico inflado, MX es su país #1)." },
+  { name:"Aplazo", handle:"@aplazomexico", self:false,
+    followersHist:[{d:"2026-07-22",v:56000}], following:161, posts:394,
+    er:null, avgLikes:null, avgComments:null, fb:123000, visits:209000, apps:"3.3M totales", users:"+15,000 comercios",
+    ads:{active:null,week:null,mix:null},
+    pillars:["Pagos a quincenas / BNPL","Comercios aliados","Tarjeta virtual Aplazo","Moda / retail","Promociones (Buen Fin)","Educación / seguridad"],
+    recent:["Amplía línea con BBVA Spark a US$50M (2026)","Alianza con EBANX (jun 2025)","Integración con Cashi de Walmart (2025)","Ronda US$70M liderada por QED (may 2024)"],
+    note:"BNPL / pagos a plazos con tarjeta virtual de uso único. +15,000 comercios aliados. Series B US$70M (2024). App 3.3M descargas totales (AppBrain)." },
+  { name:"PayJoy", handle:"@payjoy_mx", self:true,
+    followersHist:[{d:"2026-07-22",v:15000}], following:13, posts:876,
+    er:null, avgLikes:null, avgComments:null, fb:156000, visits:867000, apps:"~720K totales", users:"~8M MX",
+    ads:{active:null,week:null,mix:null},
+    pillars:["Financiamiento de celulares","Tarjeta PayJoy","Crédito sin buró","Pagos flexibles","Financiamiento para el hogar","Inclusión financiera"],
+    recent:["Partners Summit MX 2026: nueva categoría motos (may 2026)","Alcanza 20M clientes globales (may 2026)","Facilidad de deuda US$140M — Neuberger Berman (dic 2025)","10 años y 15M clientes (may 2025)","Lanza Tarjeta PayJoy con Pomelo (may 2024)"],
+    note:"Referencia propia (no competidor). Financia smartphones con el celular como garantía + Tarjeta PayJoy. ~8M clientes en México (~70% de la operación global), >95% de aprobación. payjoy.com es dominio global (tráfico inflado vs. MX-only)." }
+];
+
+/* Campañas y movimientos por marca — fechas REALES (prensa). end:null = en curso. approx=fecha estimada */
+const CAMPAIGNS = [
+  { brand:"Kueski",  name:"Amazon México × Kueski Pay",            cat:"Alianza",        s:"2024-02-01", e:null, approxS:true },
+  { brand:"Ualá",    name:"Portabilidad de nómina (15%)",          cat:"Producto",       s:"2024-04-01", e:null, approxS:true },
+  { brand:"Aplazo",  name:"Ronda US$70M (Series B, QED)",          cat:"Financiamiento", s:"2024-05-01", e:"2024-05-31" },
+  { brand:"PayJoy",  name:"Lanza Tarjeta PayJoy (con Pomelo)",     cat:"Producto",       s:"2024-05-01", e:null },
+  { brand:"Ualá",    name:"Campaña “Un banco pero fácil”",         cat:"Campaña",        s:"2024-06-01", e:"2024-12-01", approxE:true },
+  { brand:"Stori",   name:"Adquiere SOFIPO MasCaja",               cat:"Regulatorio",    s:"2024-07-01", e:"2024-07-31", approxS:true },
+  { brand:"Stori",   name:"Ronda US$212M (unicornio)",             cat:"Financiamiento", s:"2024-08-01", e:"2024-08-31" },
+  { brand:"Ualá",    name:"Tarjeta de crédito garantizada",        cat:"Producto",       s:"2024-09-01", e:null, approxS:true },
+  { brand:"Stori",   name:"Lanzamiento Stori Black",               cat:"Producto",       s:"2024-10-01", e:null, approxS:true },
+  { brand:"Kueski",  name:"Hito: 20M préstamos otorgados",         cat:"Hito",           s:"2024-10-01", e:"2024-10-31" },
+  { brand:"Nubank",  name:"Hito: 10M clientes en México",          cat:"Hito",           s:"2025-01-01", e:"2025-01-31" },
+  { brand:"Kueski",  name:"Pago en tiendas físicas (in-store)",    cat:"Producto",       s:"2025-04-01", e:null, approxS:true },
+  { brand:"Nubank",  name:"Licencia bancaria (CNBV)",              cat:"Regulatorio",    s:"2025-04-01", e:"2025-04-30" },
+  { brand:"Aplazo",  name:"Integración con Cashi (Walmart)",       cat:"Alianza",        s:"2025-05-01", e:null, approxS:true },
+  { brand:"PayJoy",  name:"10 años y 15M clientes globales",       cat:"Hito",           s:"2025-05-01", e:"2025-05-31" },
+  { brand:"Aplazo",  name:"Alianza con EBANX (BNPL e-commerce)",   cat:"Alianza",        s:"2025-06-01", e:null },
+  { brand:"Nubank",  name:"Campaña “Toma la Decisión NU” (Belinda)",cat:"Campaña",       s:"2025-11-01", e:null },
+  { brand:"Aplazo",  name:"Buen Fin: top-5 métodos de pago",       cat:"Campaña",        s:"2025-11-01", e:"2025-11-20" },
+  { brand:"PayJoy",  name:"Facilidad de deuda US$140M (Neuberger)", cat:"Financiamiento", s:"2025-12-01", e:"2025-12-31" },
+  { brand:"Stori",   name:"Ajustes a tarjeta Stori Black",         cat:"Producto",       s:"2026-01-01", e:null, approxS:true },
+  { brand:"Ualá",    name:"Campaña “Tu banco como debería ser hoy”",cat:"Campaña",       s:"2026-01-01", e:null, approxS:true },
+  { brand:"Aplazo",  name:"Amplía línea BBVA Spark a US$50M",       cat:"Financiamiento", s:"2026-02-01", e:"2026-02-28", approxS:true },
+  { brand:"Ualá",    name:"Lanza “Acciones” (EE.UU. desde $20)",   cat:"Producto",       s:"2026-03-01", e:null },
+  { brand:"Nubank",  name:"Supera 15M clientes",                   cat:"Hito",           s:"2026-04-01", e:"2026-04-30" },
+  { brand:"Kueski",  name:"Campaña “La vida no espera” (V. Huppenkothen)",cat:"Campaña",  s:"2026-05-01", e:null },
+  { brand:"Kueski",  name:"Hito: 40M préstamos otorgados",         cat:"Hito",           s:"2026-05-01", e:"2026-05-31" },
+  { brand:"PayJoy",  name:"Partners Summit MX: nueva categoría motos", cat:"Producto",   s:"2026-05-01", e:null },
+  { brand:"PayJoy",  name:"Alcanza 20M clientes globales",         cat:"Hito",           s:"2026-05-01", e:"2026-05-31" },
+  { brand:"Nubank",  name:"Autorización para operar como banco",   cat:"Regulatorio",    s:"2026-07-01", e:"2026-07-31" }
+];
+const CAT_COLOR={Campaña:"var(--camp)",Producto:"var(--prod)",Alianza:"var(--alia)",Regulatorio:"var(--regu)",Financiamiento:"var(--fin)",Hito:"var(--hito)"};
+
+/* Vuelo de anuncios — MUESTRA ilustrativa (se reemplaza con captura diaria de Ad Library) */
+const FLIGHT_SAMPLE = [
+  { brand:"Nubank",  label:"Adquisición — Cuenta Nu",       s:"2026-05-04", e:null },
+  { brand:"Nubank",  label:"Tarjeta de crédito — sin anualidad", s:"2026-06-20", e:null },
+  { brand:"Kueski",  label:"BNPL — “La vida no espera”",    s:"2026-05-10", e:null },
+  { brand:"Kueski",  label:"Kueski Pay — comercios aliados", s:"2026-04-22", e:"2026-06-12" },
+  { brand:"Aplazo",  label:"BNPL — compra a quincenas",     s:"2026-05-28", e:null },
+  { brand:"Aplazo",  label:"Tarjeta virtual — retail",      s:"2026-06-30", e:null },
+  { brand:"Stori",   label:"Tarjeta para todos — sin buró", s:"2026-06-05", e:null },
+  { brand:"Ualá",    label:"Cuenta con rendimiento 15%",    s:"2026-05-25", e:null },
+  { brand:"PayJoy",  label:"Financia tu celular — sin buró", s:"2026-05-18", e:null },
+  { brand:"PayJoy",  label:"Tarjeta PayJoy — primer crédito", s:"2026-06-25", e:null }
+];
+
+/* ---------- helpers ---------- */
+const fmtK=n=>n==null?null:(n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"M":n>=1e3?Math.round(n/1e3)+"K":""+n);
+const fmtN=n=>n==null?null:n.toLocaleString("en-US");
+const curF=b=>b.followersHist[b.followersHist.length-1].v;
+const brandColor=b=>COLORS_BRAND[b.name]||"var(--accent)";
+function parseD(s){const p=s.split("-");return +p[0]+((+p[1]-1)*30+((+p[2]||1)-1))/365;}
+function fmtDate(s){if(!s)return "en curso";const[y,m,d]=s.split("-");const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return `${d?+d+" ":""}${M[+m-1]} ${y.slice(2)}`;}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;const m=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10;return m*p;}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---------- SVG ---------- */
+function svgScatter(pts,opt){opt=opt||{};const w=opt.w||760,h=opt.h||360,pad={l:64,r:20,t:16,b:44};
+  const iw=w-pad.l-pad.r,ih=h-pad.t-pad.b;const xmax=niceMax(Math.max(...pts.map(p=>p.x)));const ymax=niceMax(Math.max(...pts.map(p=>p.y),1));
+  const X=v=>pad.l+iw*v/xmax,Y=v=>pad.t+ih-ih*v/ymax;let g="";
+  for(let s=0;s<=4;s++){const yy=pad.t+ih-ih*s/4;g+=`<line class="grid" x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}"/><text class="axis" x="${pad.l-8}" y="${yy+3}" text-anchor="end">${fmtK(Math.round(ymax*s/4))}</text>`;}
+  for(let s=0;s<=4;s++){const xx=pad.l+iw*s/4;g+=`<text class="axis" x="${xx}" y="${h-26}" text-anchor="middle">${fmtK(Math.round(xmax*s/4))}</text>`;}
+  pts.forEach(p=>{g+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.color}" fill-opacity=".55" stroke="${p.color}" stroke-width="1"><title>${p.label}</title></circle>`;
+    g+=`<text x="${X(p.x).toFixed(1)}" y="${(Y(p.y)-p.r-4).toFixed(1)}" text-anchor="middle" class="axis" style="fill:var(--mid);font-size:10px">${p.short}</text>`;});
+  g+=`<text class="axistitle" x="${pad.l+iw/2}" y="${h-6}" text-anchor="middle">Seguidores en Instagram →</text>`;
+  g+=`<text class="axistitle" x="16" y="${pad.t+ih/2}" text-anchor="middle" transform="rotate(-90 16 ${pad.t+ih/2})">Visitas web / mes ↑</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img">${g}</svg>`;
+}
+function svgLines(series,labels,opt){opt=opt||{};const w=opt.w||760,h=opt.h||300,pad={l:52,r:16,t:14,b:30};
+  const iw=w-pad.l-pad.r,ih=h-pad.t-pad.b;let max=0,min=Infinity;series.forEach(s=>s.pts.forEach(v=>{if(v>max)max=v;if(v<min)min=v;}));
+  const lo=min*0.985,hi=max*1.01,rng=hi-lo||1;const n=labels.length;
+  const X=i=>pad.l+iw*i/Math.max(1,n-1),Y=v=>pad.t+ih-ih*(v-lo)/rng;let g="";
+  for(let s=0;s<=4;s++){const val=lo+rng*s/4,yy=Y(val);g+=`<line class="grid" x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${w-pad.r}" y2="${yy.toFixed(1)}"/><text class="axis" x="${pad.l-8}" y="${(yy+3).toFixed(1)}" text-anchor="end">${fmtK(Math.round(val))}</text>`;}
+  labels.forEach((lb,i)=>{if(i%2===0||i===n-1)g+=`<text class="axis" x="${X(i).toFixed(1)}" y="${h-10}" text-anchor="middle">${lb}</text>`;});
+  series.forEach(s=>{const d=s.pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-dasharray="${s.dash||''}" stroke-linejoin="round" opacity="${s.dash?0.85:1}"/>`;
+    const li=s.pts.length-1;g+=`<circle cx="${X(li).toFixed(1)}" cy="${Y(s.pts[li]).toFixed(1)}" r="3.6" fill="${s.color}"/>`;});
+  return `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img">${g}</svg>`;
+}
+
+/* ---------- state / filters ---------- */
+const state={brands:new Set(),sort:"followers",dir:-1,csort:"s",cdir:1};
+document.getElementById("b-date").textContent="Snapshot · "+SNAPSHOT_DATE;
+function filtered(){return BRANDS.filter(b=>(state.brands.size===0||state.brands.has(b.name)));}
+
+(function buildFilters(){
+  const fb=document.getElementById("fbrand");
+  fb.innerHTML='<button class="chip active" data-b="__all">Todas</button>'+BRANDS.map(b=>`<button class="chip" data-b="${b.name}">${b.name}${b.self?' ★':''}</button>`).join("");
+  fb.addEventListener("click",e=>{const btn=e.target.closest("button");if(!btn)return;const b=btn.dataset.b;
+    if(b==="__all")state.brands.clear();else{state.brands.has(b)?state.brands.delete(b):state.brands.add(b);}
+    [...fb.children].forEach(c=>c.classList.toggle("active",c.dataset.b==="__all"?state.brands.size===0:state.brands.has(c.dataset.b)));render();});
+  document.querySelectorAll("#tbl thead th").forEach(th=>th.addEventListener("click",()=>{
+    const k=th.dataset.k;if(state.sort===k)state.dir*=-1;else{state.sort=k;state.dir=(k==="name")?1:-1;}renderTable();}));
+  document.querySelectorAll("#tbl-camp thead th").forEach(th=>th.addEventListener("click",()=>{
+    const k=th.dataset.k;if(state.csort===k)state.cdir*=-1;else{state.csort=k;state.cdir=1;}renderCampTable();}));
+})();
+
+/* ---------- KPIs ---------- */
+function renderKPIs(f){
+  const reachIG=f.reduce((a,b)=>a+(curF(b)||0),0);
+  const reachFB=f.reduce((a,b)=>a+(b.fb||0),0);
+  const visits=f.reduce((a,b)=>a+(b.visits||0),0);
+  const adB=f.filter(b=>b.ads&&b.ads.active);const ads=adB.reduce((a,b)=>a+b.ads.active,0);
+  const topF=[...f].sort((a,b)=>(curF(b)||0)-(curF(a)||0))[0];
+  const k=[
+    {l:"Marcas en vista",v:f.length,f:`${f.filter(b=>!b.self).length} competidores · ${f.filter(b=>b.self).length} propia`},
+    {l:"Alcance IG",v:fmtK(reachIG),f:"seguidores combinados"},
+    {l:"Alcance Facebook",v:fmtK(reachFB),f:"seguidores combinados"},
+    {l:"Visitas web / mes",v:visits?fmtK(visits):"—",f:"tráfico combinado (Similarweb)"},
+    {l:"Ads activos",v:ads||"—",f:ads?`en ${adB.length} de ${f.length} marcas`:"conteo en captura diaria"},
+    {l:"Mayor audiencia IG",v:topF&&curF(topF)?topF.name:"—",f:topF&&curF(topF)?`<b>${fmtK(curF(topF))}</b> seguidores`:"sin dato"}
+  ];
+  document.getElementById("kpis").innerHTML=k.map(c=>`<div class="kpi"><div class="kl">${c.l}</div><div class="kv">${c.v}</div><div class="kf">${c.f}</div></div>`).join("");
+}
+
+/* ---------- rank ---------- */
+function rankRows(el,items,fmt){
+  const mx=Math.max(...items.map(i=>i.v||0),1);
+  el.innerHTML=items.map((it,i)=>`<div><div class="rrow"><span class="rnk">${i+1}</span>
+    <div style="min-width:0"><div class="rname">${it.name}${it.self?'<span class="selfmark">TÚ</span>':''}</div><div class="rmeta">${it.meta||""}</div></div>
+    <span class="rval">${it.v==null?'<span style="color:var(--dim)">'+(it.na||'—')+'</span>':fmt(it.v)}</span></div>
+    <div class="rbar"><i style="width:${it.v==null?0:(it.v/mx*100)}%;background:${it.c||'var(--accent)'}"></i></div></div>`).join("");
+}
+function renderFollowers(f){rankRows(document.getElementById("c-followers"),
+  [...f].sort((a,b)=>(curF(b)||-1)-(curF(a)||-1)).map(b=>({name:b.name,meta:b.handle,v:curF(b),c:brandColor(b),self:b.self})),
+  v=>fmtK(v));}
+function renderVisits(f){rankRows(document.getElementById("c-visits"),
+  [...f].sort((a,b)=>(b.visits||-1)-(a.visits||-1)).map(b=>({name:b.name,meta:b.visits?"visitas/mes":"sin dato Similarweb",v:b.visits,c:brandColor(b),self:b.self})),
+  v=>fmtK(v));}
+function renderFB(f){rankRows(document.getElementById("c-fb"),
+  [...f].sort((a,b)=>(b.fb||-1)-(a.fb||-1)).map(b=>({name:b.name,meta:b.handle,v:b.fb,c:brandColor(b),self:b.self})),
+  v=>fmtK(v));}
+function renderAds(f){rankRows(document.getElementById("c-ads"),
+  [...f].sort((a,b)=>((b.ads&&b.ads.active)??-1)-((a.ads&&a.ads.active)??-1)).map(b=>({
+    name:b.name,meta:b.ads&&b.ads.active?`~${b.ads.week} creativos/sem`:"conteo en captura diaria",
+    v:(b.ads&&b.ads.active!=null)?b.ads.active:null, na:"s/d",c:brandColor(b),self:b.self})),
+  v=>v);}
+
+function renderScatter(f){const pts=f.filter(b=>curF(b)!=null&&b.visits!=null).map(b=>({
+    x:curF(b),y:b.visits,r:7+Math.sqrt((b.posts||100)/60),color:brandColor(b),
+    short:b.name,label:`${b.name}: ${fmtK(curF(b))} IG · ${fmtK(b.visits)} visitas/mes · ${b.posts||"—"} posts`}));
+  if(pts.length<1){document.getElementById("c-scatter").innerHTML='<p class="desc">Aún sin datos de visitas web para la selección — se llena con el snapshot de Similarweb.</p>';return;}
+  document.getElementById("c-scatter").innerHTML=svgScatter(pts)+
+    `<p class="desc" style="margin-top:8px">${pts.length} de ${f.length} marcas con ambos datos. Ojo con los dominios globales (Kueski, PayJoy) que inflan tráfico, y los de marketing (Nu, Ualá) que lo subestiman — ver notas al pie.</p>`;}
+
+function renderReach(f){const rows=[...f].filter(b=>curF(b)!=null||b.fb!=null).sort((a,b)=>((curF(b)||0)+(b.fb||0))-((curF(a)||0)+(a.fb||0)));
+  if(!rows.length){document.getElementById("c-reach").innerHTML='<p class="desc">Sin datos de alcance para la selección.</p>';return;}
+  const mx=Math.max(...rows.map(b=>(curF(b)||0)+(b.fb||0)),1);
+  document.getElementById("c-reach").innerHTML=rows.map(b=>{
+    const ig=curF(b)||0,fbf=b.fb||0,tot=ig+fbf;
+    const segs=`<i style="width:${ig/mx*100}%;background:${brandColor(b)}" title="IG ${fmtK(ig)}"></i><i style="width:${fbf/mx*100}%;background:${brandColor(b)};opacity:.45" title="FB ${fmtK(fbf)}"></i>`;
+    return `<div class="stackrow"><div class="sh">${b.name}${b.self?'<span class="selfmark">TÚ</span>':''}<b>${fmtK(tot)}</b></div><div class="stack">${segs}</div></div>`;
+  }).join("")+`<div class="legend"><span><i style="background:var(--accent)"></i>Instagram</span><span><i style="background:var(--accent);opacity:.45"></i>Facebook</span></div>`;}
+
+const PILLAR_MAP=[
+  ["Tarjeta de crédito",["tarjeta de crédito","tarjeta payjoy","tarjeta"]],
+  ["BNPL / pagos a plazos",["bnpl","quincenas","a plazos","a meses","kueski pay","pagos flexibles"]],
+  ["Préstamos / crédito",["préstamos","kueski cash","crédito sin buró","garantía","crédito"]],
+  ["Ahorro / rendimiento",["ahorro","rendimiento","cajitas","cuenta nu","cuenta con"]],
+  ["Inversiones",["inversiones","acciones"]],
+  ["Educación financiera",["educación"]],
+  ["Inclusión financiera",["inclusión","para todos","historial","score"]],
+  ["Comercios / retail",["comercios","retail","moda","aliados"]],
+  ["Financiamiento de bienes",["celulares","hogar","financiamiento para"]],
+  ["Remesas",["remesas"]],
+  ["Seguridad / antifraude",["fraude","seguridad"]],
+  ["Cultura / campañas de marca",["cultura","campañas","historias"]]
+];
+function renderPillars(f){
+  const rows=PILLAR_MAP.map(([label,keys])=>{let c=0;f.forEach(b=>{const hay=b.pillars.join(" ").toLowerCase();if(keys.some(k=>hay.includes(k)))c++;});return{name:label,v:c};})
+    .filter(r=>r.v>0).sort((a,b)=>b.v-a.v).map(r=>({name:r.name,meta:`${r.v} de ${f.length} marcas`,v:r.v,c:"var(--accent2)"}));
+  rankRows(document.getElementById("c-pillars"),rows,v=>v+"/"+f.length);}
+
+/* ---------- Gantt ---------- */
+function renderGantt(f){
+  const names=new Set(f.map(b=>b.name));
+  const camps=CAMPAIGNS.filter(c=>names.has(c.brand)).slice().sort((a,b)=>parseD(a.s)-parseD(b.s));
+  const el=document.getElementById("c-gantt");
+  if(!camps.length){el.innerHTML='<p class="desc">Sin campañas registradas para esta selección.</p>';document.getElementById("l-gantt").innerHTML="";return;}
+  const d0=2024.0,d1=2026.95,span=d1-d0;const pos=v=>((v-d0)/span*100);
+  const ticks=[];for(let y=2024;y<=2026;y++)for(let q=0;q<4;q++){const val=y+q*0.25;if(val<d0-0.01||val>d1)continue;ticks.push({val,lbl:`Q${q+1}'${(""+y).slice(2)}`});}
+  const axis=`<div class="tl-axis">${ticks.map(t=>`<span class="tick" style="left:${pos(t.val)}%">${t.lbl}</span>`).join("")}</div>`;
+  const rows=camps.map(c=>{const s=parseD(c.s),e=c.e?parseD(c.e):NOW;const L=pos(s),W=Math.max(1.5,pos(e)-pos(s));
+    const cls=`tlbar${c.e?"":" ongoing"}${c.approxS||c.approxE?" approx":""}`;
+    return `<div class="tlrow"><div class="tll"><div class="nm">${c.name}</div><div class="mt">${c.brand} · ${c.cat}</div></div>
+      <div class="tltrack"><div class="${cls}" style="left:${L}%;width:${W}%;background:${CAT_COLOR[c.cat]}"></div><div class="tlnow" style="left:${pos(NOW)}%"></div></div></div>`;}).join("");
+  el.innerHTML=axis+rows;
+  const cats=[...new Set(camps.map(c=>c.cat))];
+  document.getElementById("l-gantt").innerHTML=cats.map(c=>`<span><i style="background:${CAT_COLOR[c]}"></i>${c}</span>`).join("")+`<span style="color:var(--dim)">rayado = fecha aprox · sin borde der. = en curso · línea verde = hoy</span>`;
+}
+function renderCampTable(){
+  const names=new Set(filtered().map(b=>b.name));
+  let camps=CAMPAIGNS.filter(c=>names.has(c.brand)).map(c=>({...c,status:c.e?(parseD(c.e)<NOW?"Finalizada":"Programada"):"En curso"}));
+  const k=state.csort,d=state.cdir;
+  camps.sort((a,b)=>{if(k==="s"||k==="e"){const x=a[k]?parseD(a[k]):9999,y=b[k]?parseD(b[k]):9999;return(x-y)*d;}return((""+(a[k]||"")).localeCompare(""+(b[k]||"")))*d;});
+  document.querySelectorAll("#tbl-camp thead th").forEach(th=>{th.classList.remove("up","down");if(th.dataset.k===k)th.classList.add(d>0?"up":"down");});
+  document.getElementById("camp-body").innerHTML=camps.map(c=>`<tr>
+    <td class="name">${c.brand}</td><td class="name" style="font-weight:500">${c.name}</td>
+    <td style="text-align:left"><span class="tag" style="border-color:${CAT_COLOR[c.cat]};color:${CAT_COLOR[c.cat]}">${c.cat}</span></td>
+    <td>${fmtDate(c.s)}${c.approxS?" ~":""}</td><td>${c.e?fmtDate(c.e)+(c.approxE?" ~":""):"—"}</td>
+    <td style="text-align:left"><span class="pill-st ${c.status==='Finalizada'?'off':'on'}">${c.status}</span></td></tr>`).join("");
+}
+
+/* ---------- Vuelo de anuncios (muestra) ---------- */
+function renderFlight(f){
+  const names=new Set(f.map(b=>b.name));
+  const flights=FLIGHT_SAMPLE.filter(x=>names.has(x.brand)).slice().sort((a,b)=>parseD(a.s)-parseD(b.s));
+  const el=document.getElementById("c-flight");
+  if(!flights.length){el.innerHTML='<p class="desc">Selecciona marcas para ver la muestra de vuelo de anuncios.</p>';return;}
+  const d0=2026.28,d1=NOW+0.02,span=d1-d0;const pos=v=>((v-d0)/span*100);
+  const M=["ene","feb","mar","abr","may","jun","jul"];const ticks=[];for(let m=4;m<=7;m++)ticks.push({val:2026+((m-1)*30)/365,lbl:M[m-1]});
+  const axis=`<div class="tl-axis" style="--lblw:230px">${ticks.map(t=>`<span class="tick" style="left:${pos(t.val)}%">${t.lbl}</span>`).join("")}</div>`;
+  const rows=flights.map(x=>{const s=parseD(x.s),e=x.e?parseD(x.e):NOW;const L=pos(s),W=Math.max(2,pos(e)-pos(s));
+    const days=Math.round((e-s)*365);const on=!x.e;
+    return `<div class="tlrow" style="--lblw:230px"><div class="tll"><div class="nm">${x.label}</div><div class="mt">${x.brand} · ${on?'<span style="color:var(--up)">activo '+days+'d</span>':'finalizó · '+days+'d'} · inicio ${fmtDate(x.s)}</div></div>
+      <div class="tltrack"><div class="tlbar${on?" ongoing":""}" style="left:${L}%;width:${W}%;background:${on?'var(--accent)':'var(--dim)'}"></div></div></div>`;}).join("");
+  el.innerHTML=axis+rows;
+}
+
+/* ---------- Crecimiento diario ---------- */
+function renderDaily(f){
+  const top=[...f].filter(b=>curF(b)!=null).sort((a,b)=>curF(b)-curF(a)).slice(0,6);
+  const maxHist=Math.max(...top.map(b=>b.followersHist.length),1);
+  const badge=document.getElementById("daily-badge");
+  if(!top.length){document.getElementById("c-daily").innerHTML='<p class="desc">Sin datos de seguidores para la selección.</p>';document.getElementById("l-daily").innerHTML="";return;}
+  if(maxHist>=2){
+    const base=top.reduce((a,b)=>b.followersHist.length>a.followersHist.length?b:a,top[0]);
+    const labels=base.followersHist.map(hh=>{const[,m,d]=hh.d.split("-");const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return (+d)+" "+M[+m-1];});
+    const series=top.map(b=>({pts:b.followersHist.map(hh=>hh.v),color:brandColor(b)}));
+    document.getElementById("c-daily").innerHTML=svgLines(series,labels,{h:300});
+    document.getElementById("l-daily").innerHTML=top.map(b=>`<span><i style="background:${brandColor(b)}"></i>${b.name}</span>`).join("")+`<span style="color:var(--up)">línea real · ${maxHist} snapshots</span>`;
+    badge.className="badge live";badge.textContent="datos reales";
+    return;
+  }
+  const DAYS=14;const labels=[];for(let i=DAYS-1;i>=0;i--){const day=22-i;labels.push((day>0?day:30+day)+(day>0?" jul":" jun"));}
+  const series=top.map((b,idx)=>{const rng=mulberry32(1000+idx*97+(curF(b)||1000)%1000);const cur=curF(b);const g=0.0016+rng()*0.002;
+    const pts=[];for(let i=DAYS-1;i>=0;i--){const noise=1+(rng()-0.5)*0.01;pts.unshift(Math.round(cur/Math.pow(1+g,i)*noise));}
+    pts[DAYS-1]=cur;return{pts,color:brandColor(b),dash:"4 3"};});
+  document.getElementById("c-daily").innerHTML=svgLines(series,labels,{h:300});
+  document.getElementById("l-daily").innerHTML=top.map(b=>`<span><i style="background:${brandColor(b)}"></i>${b.name}</span>`).join("")+`<span style="color:var(--dim)">punteado = proyección de muestra · punto = dato real de hoy</span>`;
+}
+
+/* ---------- Insights ---------- */
+function renderInsights(f){
+  const byF=[...f].filter(b=>curF(b)!=null).sort((a,b)=>curF(b)-curF(a));
+  const byV=[...f].filter(b=>b.visits!=null).sort((a,b)=>b.visits-a.visits);
+  const byFB=[...f].filter(b=>b.fb!=null).sort((a,b)=>b.fb-a.fb);
+  const adB=f.filter(b=>b.ads&&b.ads.active);
+  const topAd=[...adB].sort((a,b)=>b.ads.active-a.ads.active)[0];
+  const camps=CAMPAIGNS.filter(c=>new Set(f.map(b=>b.name)).has(c.brand));
+  const ongoing=camps.filter(c=>!c.e||parseD(c.e)>NOW).length;
+  const self=f.find(b=>b.self);
+  const ins=[];
+  if(byF[0])ins.push({ic:"👑",h:"Mayor audiencia IG",t:`<b>${byF[0].name}</b> lidera con <b>${fmtK(curF(byF[0]))}</b> seguidores en Instagram.`});
+  if(byFB[0])ins.push({ic:"📘",h:"Dominio en Facebook",t:`<b>${byFB[0].name}</b> encabeza FB con <b>${fmtK(byFB[0].fb)}</b> seguidores — canal donde Nubank y Ualá pesan más que en IG.`});
+  if(byV[0])ins.push({ic:"🌐",h:"Más tráfico web",t:`<b>${byV[0].name}</b> recibe ~<b>${fmtK(byV[0].visits)}</b> visitas/mes (dominio global — ver notas).`});
+  if(topAd)ins.push({ic:"📣",h:"Más agresivo en ads",t:`<b>${topAd.name}</b> corre <b>${topAd.ads.active}</b> anuncios activos en Meta.`});
+  else ins.push({ic:"🕵️",h:"Ángulo ciego de ads",t:`El conteo exacto de anuncios en Meta no es rastreable sin captura diaria de la Ad Library — todas figuran como anunciantes activos.`});
+  if(self)ins.push({ic:"⭐",h:"Tu posición",t:curF(self)!=null?`<b>PayJoy</b> está en el puesto <b>#${byF.findIndex(b=>b.self)+1}</b> de ${byF.length} por audiencia IG (~${fmtK(curF(self))}), pero <b>#${byV.findIndex(b=>b.self)+1}</b> por tráfico web.`:`Faltan datos sociales de <b>PayJoy</b> para ubicarte — se llenan en el próximo snapshot.`});
+  ins.push({ic:"🗓️",h:"Movimientos vivos",t:`<b>${ongoing}</b> campañas/lanzamientos en curso. Las campañas de marca con celebridades (Belinda, Vanessa Huppenkothen) marcan la pauta en 2026.`});
+  ins.push({ic:"🏦",h:"Dos modelos compitiendo",t:`Nubank y Ualá ya operan con licencia bancaria; Stori bajo SOFIPO; Kueski y Aplazo dominan el BNPL. PayJoy juega el ángulo del crédito con garantía para el no bancarizado.`});
+  document.getElementById("c-ins").innerHTML=ins.map(i=>`<div class="ins"><div class="ic">${i.ic}</div><div><div class="ih">${i.h}</div><div class="it">${i.t}</div></div></div>`).join("");
+}
+
+/* ---------- Tabla ---------- */
+function renderTable(){
+  const f=filtered().slice();const k=state.sort,d=state.dir;
+  const get=(b,k)=>k==="followers"?(curF(b)??-1):k==="adsActive"?((b.ads&&b.ads.active)??-1):(k==="users"||k==="apps")?(b[k]||""):b[k];
+  f.sort((a,b)=>{let x=get(a,k),y=get(b,k);if(typeof x==="string")return x.localeCompare(y)*d;return((x??-1)-(y??-1))*d;});
+  document.querySelectorAll("#tbl thead th").forEach(th=>{th.classList.remove("up","down");if(th.dataset.k===k)th.classList.add(d>0?"up":"down");});
+  const cell=(v,fmt)=>v==null?'<td class="na">—</td>':`<td>${fmt?fmt(v):v}</td>`;
+  const scell=v=>v?`<td style="font-family:var(--mono)">${v}</td>`:'<td class="na">—</td>';
+  document.getElementById("tbody").innerHTML=f.map(b=>`<tr class="${b.self?'self':''}">
+    <td class="name">${b.name}${b.self?'<span class="selfmark">TÚ</span>':''}<div style="font-family:var(--mono);font-size:10px;color:var(--dim);font-weight:400">${b.handle}</div></td>
+    ${cell(curF(b),fmtK)}${cell(b.fb,fmtK)}${cell(b.visits,fmtK)}${scell(b.apps)}
+    ${cell(b.posts,fmtN)}
+    ${b.ads&&b.ads.active!=null?`<td>${b.ads.active}</td>`:'<td class="na">s/d</td>'}
+    <td class="name" style="text-align:right;font-family:var(--mono);font-weight:600">${b.users||'<span class="na">—</span>'}</td>
+  </tr>`).join("");
+}
+
+/* ---------- Fichas ---------- */
+function renderCards(f){
+  document.getElementById("c-cards").innerHTML=[...f].sort((a,b)=>(curF(b)||-1)-(curF(a)||-1)).map(b=>{
+    const ads=(!b.ads||b.ads.active==null)?`<span class="k">Ads Meta</span><span style="color:var(--dim)">anunciante activo · conteo en captura</span>`
+      :`<span class="k">Ads Meta</span><b>${b.ads.active}</b> activos · ~${b.ads.week} creativos/sem`;
+    const rec=b.recent&&b.recent.length?`<ul>${b.recent.map(r=>`<li>${r}</li>`).join("")}</ul>`:'<span style="color:var(--dim)">sin movimientos registrados aún</span>';
+    return `<div class="bcard${b.self?' self':''}">
+      <div class="bh"><div><div class="nm">${b.name}${b.self?'<span class="selfmark">TÚ</span>':''}</div><div class="hd">${b.handle}</div></div><span class="tag" style="border-color:${brandColor(b)};color:${brandColor(b)}">${b.users||"—"}</span></div>
+      <div class="sg"><div class="s"><div class="k">Seguidores IG</div><div class="v ${curF(b)==null?'sm':''}">${curF(b)==null?'—':fmtK(curF(b))}</div></div>
+        <div class="s"><div class="k">Facebook</div><div class="v ${b.fb==null?'sm':''}">${b.fb==null?'—':fmtK(b.fb)}</div></div>
+        <div class="s"><div class="k">Visitas/mes</div><div class="v ${b.visits==null?'sm':''}">${b.visits==null?'—':fmtK(b.visits)}</div></div>
+        <div class="s"><div class="k">Posts</div><div class="v ${b.posts==null?'sm':''}">${b.posts==null?'—':fmtN(b.posts)}</div></div></div>
+      <div class="adsline">${ads}</div>
+      <div class="adsline"><span class="k">Descargas app</span>${b.apps?`<b>${b.apps}</b>`:'<span style="color:var(--dim)">s/d</span>'}</div>
+      <div><span class="k" style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);display:block;margin-bottom:6px">Pilares</span><div class="pilltags">${b.pillars.map(p=>`<span class="pt">${p}</span>`).join("")}</div></div>
+      <div class="recent"><span class="k">Actividad reciente</span>${rec}</div>
+      <div class="cardnote">${b.note}</div>
+    </div>`;
+  }).join("");
+}
+
+/* ---------- master ---------- */
+function render(){
+  const f=filtered();
+  document.getElementById("count").textContent=f.length+" marcas";
+  renderKPIs(f);renderFollowers(f);renderVisits(f);renderAds(f);renderFB(f);renderScatter(f);
+  renderReach(f);renderPillars(f);renderGantt(f);renderCampTable();renderFlight(f);renderDaily(f);
+  renderInsights(f);renderTable();renderCards(f);
+}
+render();
+</script>
+
+</body>
+</html>
